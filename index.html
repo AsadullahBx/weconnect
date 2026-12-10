@@ -91,9 +91,9 @@ body.in-tg{display:block;overflow:hidden}body.in-tg .side{display:none}body.in-t
 <style>
 /* welcome + setup */
 #welcome{background:var(--welcomeBg)}
-.logo{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:20px;margin-top:6px}
+.logo{display:flex;align-items:center;justify-content:flex-start;gap:8px;font-weight:700;font-size:20px;margin:-37px 0 0 16px;pointer-events:none;position:relative;z-index:1;align-self:flex-start;height:36px}
 .logo img{width:36px;height:36px;border-radius:11px}
-.wbar{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:2}
+.wbar{position:relative;margin:4px 16px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;z-index:2;flex:none;min-height:38px}
 .lang3{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lang3 button{height:30px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
 .lang3 button.on{background:var(--primary);color:#fff}
