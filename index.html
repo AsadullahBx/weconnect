@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>WeConnect</title>
+<script>if (window.parent === window) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');</script>
+<meta name="claude:search" content="A clickable, animated phone prototype of WeConnect, a Telegram mini app for a university community, in Uzbek, Russian and English with light and dark themes. You sign up, pick a major and minor, browse every major's network, search anyone by name, major or interest like a LinkedIn search, join clubs, publish posts with swipe-to-publish and keep a profile card with interests, club and event pages with who’s going, where you can upload, drag and zoom your own profile photo and cover image, edit what you can help with, and browse anyone’s connections and mutual connections like a followers list. Blue and mint mobile UI with a floating dark tab bar, like a shipped iOS app mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* VOICE: friendly campus app, shipped-product polish, in three languages
+   IDEA: a Telegram mini app that feels native — a phone you can actually use
+   PICTURE: the working phone itself, centred, with a short "try this" list beside it
+   COLOUR and TYPE: logo blue #2B55E0 + navy, mint #D8F5E8 accent, white cards; a night version; Onest (Latin + Cyrillic)
+   LAYOUT: phone frame on desktop, full screen on a phone */
+:root{--page:linear-gradient(135deg,#D7D3FF 0%,#EEF1FF 45%,#D8F5E8 100%);--pageInk:#0F172A;color-scheme:light}
+:root[data-theme=dark]{--page:linear-gradient(135deg,#141634 0%,#0D1328 50%,#0E2620 100%);--pageInk:#E8ECF8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--page:linear-gradient(135deg,#141634 0%,#0D1328 50%,#0E2620 100%);--pageInk:#E8ECF8}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);font:15px/1.4 Onest,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #2B55E0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{display:flex;gap:64px;align-items:center;padding:32px 24px}
+.side{width:290px;color:var(--pageInk)}
+.side img{width:64px;height:64px;border-radius:18px;box-shadow:0 10px 26px rgba(43,85,224,.25)}
+.side h1{font-size:40px;line-height:1.05;margin:18px 0 8px;letter-spacing:-.02em}
+.side p{margin:0 0 18px;opacity:.75;font-size:16px}
+.side ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;opacity:.85}
+.side small{display:block;margin-top:22px;opacity:.6;font-size:13px}
+.phone{--bg:#F2F5FB;--card:#fff;--ink:#0F172A;--muted:#667085;--line:#E4EAF4;--line2:#EEF2F8;--soft:#E7EEFF;--softInk:#2B55E0;--field:#F2F5FB;--primary:#0A2A5E;--tab:#0B1530;--mintBg:#D8F5E8;--mintInk:#0E6A3F;--needBg:#0A2A5E;--heroBg:linear-gradient(135deg,#CAD4FF 0%,#E1D8FF 55%,#D8F5E8 100%);--heroInk:#4A5578;--heroLine:rgba(255,255,255,.9);--welcomeBg:linear-gradient(180deg,#D8F5E8 0%,#E3ECFF 55%,#F2F5FB 100%);--coverBg:linear-gradient(180deg,#A9C1E3,#D5E2F3);--cloud:rgba(255,255,255,.92);--glass:rgba(255,255,255,.85);--track:#DDE5F3;--stats:#F5F7FA;--ring0:#EEF1F6;--bezel:#fff;--mark:#FFEFA3;--shadow:rgba(15,23,42,.06);--chk:#22C55E;
+  width:390px;height:844px;border-radius:48px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;overflow:clip;box-shadow:0 0 0 10px var(--bezel),0 0 0 11px rgba(15,23,42,.1),0 40px 90px rgba(15,23,42,.25);isolation:isolate;transition:background .4s,color .4s}
+.phone[data-theme=dark]{--bg:#0B1020;--card:#151B2D;--ink:#E7ECF7;--muted:#8F9BB5;--line:#26304A;--line2:#222B42;--soft:#1C2848;--softInk:#8DA6FF;--field:#10162A;--primary:#3A62F0;--tab:#1C2540;--mintBg:#12382B;--mintInk:#7CE0A6;--needBg:#1D3478;--heroBg:linear-gradient(135deg,#27306A 0%,#3A2A66 55%,#14463A 100%);--heroInk:#B8C3E0;--heroLine:rgba(255,255,255,.12);--welcomeBg:linear-gradient(180deg,#0F2E26 0%,#141D3A 55%,#0B1020 100%);--coverBg:linear-gradient(180deg,#1B2747,#3A4F7C);--cloud:rgba(205,220,250,.3);--glass:rgba(21,27,45,.72);--track:#26304A;--stats:#10162A;--ring0:#26304A;--bezel:#1A2030;--mark:#6B5714;--shadow:rgba(0,0,0,.3)}
+@media (max-width:980px){.side{display:none}}
+@media (max-width:500px){body{display:block}.stage{padding:0}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+body.in-tg{display:block;overflow:hidden}body.in-tg .side{display:none}body.in-tg .stage{padding:0;display:block}body.in-tg .phone{width:100vw;height:var(--app-h,100dvh);border-radius:0;box-shadow:none}body.in-tg .sb,body.in-tg .scr>.tg{display:none}body.in-tg .scr{padding-top:6px}
+</style>
+<div class="stage">
+  <aside class="side">
+    <img src="logo.png" alt="WeConnect logo">
+    <h1>WeConnect</h1>
+    <p data-i="side_p"></p>
+    <ol><li data-i="side0"></li><li data-i="side1"></li><li data-i="side2"></li><li data-i="side3"></li><li data-i="side4"></li><li data-i="side5"></li><li data-i="side6"></li><li data-i="side7"></li><li data-i="side8"></li><li data-i="side9"></li></ol>
+    <small data-i="side_small"></small>
+  </aside>
+  <main class="phone" id="phone"></main>
+</div>
+
+<style>
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.85,.2,1),opacity .4s,visibility 0s .5s,background .4s}
+.scr.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.85,.2,1),opacity .4s,visibility 0s,background .4s}
+.scr.past{transform:translateX(-28%);opacity:0}
+.sb{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-weight:600;font-variant-numeric:tabular-nums}
+.sb i{font-size:17px;margin-left:5px}
+.tg{height:44px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px}
+.tg .x{justify-self:start;color:var(--softInk);font-weight:500}
+.tg .t{text-align:center;font-weight:700;line-height:1.1}.tg .t small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.tg .m{justify-self:end;width:28px;height:28px;border-radius:50%;background:var(--line2);display:grid;place-items:center}
+.card{background:var(--card);border-radius:22px;box-shadow:0 1px 2px var(--shadow),0 4px 12px var(--shadow);transition:background .4s}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px;white-space:nowrap;transition:background .25s,color .25s,transform .15s}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.chip:active,.press:active{transform:scale(.96)}
+.btn{height:54px;width:100%;border-radius:999px;background:var(--primary);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(10,42,94,.25);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.ico{width:40px;height:40px;border-radius:13px;background:var(--soft);color:var(--softInk);display:grid;place-items:center;font-size:20px;flex:none}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;color:#0B1530}
+.rows>*+*{border-top:1px solid var(--line2)}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px;gap:10px}
+.head b{font-size:17px}.head button{color:var(--softInk);font-weight:600;font-size:13px;flex:none}
+.muted{color:var(--muted)}
+.stag>*{animation:up .5s cubic-bezier(.2,.85,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{transform:scale(0)}}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+.hscroll::-webkit-scrollbar{display:none}
+.round{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+
+<style>
+/* welcome + setup */
+#welcome{background:var(--welcomeBg)}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:20px;margin-top:6px}
+.logo img{width:36px;height:36px;border-radius:11px}
+.wbar{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:2}
+.lang3{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang3 button{height:30px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
+.lang3 button.on{background:var(--primary);color:#fff}
+.wbar .round{width:36px;height:36px;background:var(--glass);border:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.arc{position:relative;height:320px;flex:none}
+.pill{position:absolute;width:78px;height:118px;border-radius:999px;border:3px solid var(--card);box-shadow:0 8px 24px rgba(10,42,94,.14);display:grid;place-items:center;font-weight:800;font-size:22px;color:#0B1530;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.tag{position:absolute;display:flex;gap:6px;align-items:center;padding:8px 12px;border-radius:999px;background:var(--card);font-size:12px;font-weight:600;box-shadow:0 4px 12px var(--shadow)}
+.tag i{color:var(--softInk);font-size:15px}
+.sheet{flex:1;background:var(--card);border-radius:32px 32px 0 0;padding:28px 24px 26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;text-align:center;transition:background .4s}
+.sheet h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sheet p{margin:8px 0 0;color:var(--muted);text-wrap:balance}
+.pad{padding:8px 20px 24px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;flex:1;scrollbar-width:none}
+.pad::-webkit-scrollbar{display:none}
+.bar{height:6px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;width:33%;background:var(--primary);border-radius:9px;transition:width .8s cubic-bezier(.2,.85,.2,1)}
+h1.tt{font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field{height:48px;border-radius:14px;background:var(--field);border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 12px;width:100%;text-align:left;font-weight:600;transition:border-color .2s}
+.field input{border:0;background:none;outline:none;flex:1;font-size:16px;font-weight:600}
+.field:focus-within{border-color:#2B55E0}
+.field .ico{width:28px;height:28px;border-radius:9px;font-size:16px}
+.field span:not(.ico){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--field);position:relative}
+.seg button{flex:1;height:34px;border-radius:11px;font-weight:600;font-size:13px;color:var(--muted);position:relative;z-index:1;transition:color .25s;display:flex;gap:5px;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.seg button.on{color:var(--ink);font-weight:700}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:11px;background:var(--card);box-shadow:0 1px 3px rgba(15,23,42,.14);transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.seg.r .knob{transform:translateX(calc(100% + 4px))}
+.seg.s3 .knob{width:calc(33.333% - 5.34px)}.seg.s3.p1 .knob{transform:translateX(calc(100% + 4px))}.seg.s3.p2 .knob{transform:translateX(calc(200% + 8px))}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:var(--soft);color:var(--softInk);font-size:13px;font-weight:500;text-align:left}
+.note i{font-size:18px}
+</style>
+
+<style>
+/* home */
+.view{flex:1;overflow-y:auto;scrollbar-width:none;padding:6px 20px 108px}
+.view::-webkit-scrollbar{display:none}
+.panel{display:none;flex-direction:column;gap:18px}.panel.on{display:flex}
+.hello{display:flex;align-items:center;gap:10px}
+.hello div{flex:1}.hello small{color:var(--muted);font-size:13px}.hello b{display:block;font-size:20px}
+.search{height:48px;border-radius:999px;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 1px 2px var(--shadow),0 4px 12px var(--shadow)}
+.search input{border:0;outline:none;flex:1;background:none;font-size:16px}
+.search.btn2{width:100%;text-align:left;color:var(--muted);font-size:15px}
+.need{background:var(--needBg);color:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 28px rgba(10,42,94,.28);position:relative;overflow:hidden}
+.need.mine{animation:glow 1.6s ease 2}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(43,85,224,.35),0 12px 28px rgba(10,42,94,.28)}}
+.need .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;gap:8px}
+.need .top span:first-child{display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.need .top span:last-child{opacity:.72;white-space:nowrap}
+.need .body{display:flex;gap:14px;align-items:center}
+.need h3{margin:0 0 6px;font-size:19px;line-height:1.2}
+.need .loc{font-size:12px;opacity:.72;display:flex;gap:5px;align-items:center}
+.need .pic{width:84px;height:84px;border-radius:18px;flex:none;overflow:hidden}
+.need .ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stack{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.stack .avs{display:flex}.stack .av{border:2px solid var(--needBg);margin-left:-9px}.stack .av:first-child{margin-left:0}
+.stack .av.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.in{height:38px;padding:0 16px;border-radius:999px;background:#fff;color:#0A2A5E;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap;transition:background .3s,color .3s,transform .15s}
+.in.on{background:var(--chk);color:#fff}
+.in:active{transform:scale(.95)}
+.ev,.nrow{display:flex;gap:12px;align-items:center;padding:12px 0;width:100%;text-align:left}
+.date{width:58px;height:54px;border-radius:16px;background:var(--field);display:grid;place-content:center;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.date small{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.03em}.date b{font-size:14px}
+.date.now{background:var(--soft)}.date.now small{color:var(--softInk)}
+.ev .tx,.nrow .tx{flex:1}.ev .tx b,.nrow .tx b{display:block;font-size:15px;font-weight:600}.ev .tx small,.nrow .tx small{color:var(--muted);font-size:12px}
+.ev>i{font-size:20px;color:var(--softInk)}
+.nets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.net{padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.net b{font-size:14px}.net small{color:var(--muted);font-size:12px}
+</style>
+
+<style>
+/* networks, clubs */
+.hero{border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--heroBg);border:1px solid var(--heroLine);animation:up .45s cubic-bezier(.2,.85,.2,1)}
+.hero .r{display:flex;gap:12px;align-items:center}
+.hero .ico{background:var(--card);width:44px;height:44px}
+.hero b{font-size:17px;display:block}.hero small{color:var(--heroInk);font-size:12px}
+.hero .acts{display:flex;gap:8px}
+.hero .acts button{flex:1;height:34px;border-radius:999px;background:var(--card);font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center;justify-content:center;box-shadow:0 1px 2px var(--shadow);white-space:nowrap;padding:0 8px;transition:background .25s,color .25s}
+.hero .acts button.on{background:var(--primary);color:#fff}
+.hero .ft{border-top:1px solid var(--heroLine);padding-top:10px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--heroInk)}
+.pp{display:flex;gap:12px;align-items:center;padding:12px 0}
+.pp .tx{flex:1}.pp b{display:block;font-size:15px}.pp small{display:block;color:var(--muted);font-size:12px;margin:1px 0 4px}
+.pp[data-person]{cursor:pointer}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--soft);color:var(--softInk);white-space:nowrap}
+.badge.g{background:var(--mintBg);color:var(--mintInk)}
+.send{width:38px;height:38px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:17px;color:var(--softInk);flex:none}
+.nrow .ico{width:40px;height:40px}.nrow>i{color:var(--muted)}
+.backl{display:flex;gap:6px;align-items:center;color:var(--softInk);font-weight:600;font-size:14px;margin-bottom:-6px}
+.ann{border-radius:24px;padding:16px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ann .k{display:flex;gap:8px;align-items:center;color:var(--softInk);font-size:12px;font-weight:600}
+.ann h3{margin:0;font-size:17px;line-height:1.25}
+.ann .r{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px}
+.go{height:34px;padding:0 14px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:13px;display:flex;gap:4px;align-items:center;white-space:nowrap;transition:background .3s}
+.go.on{background:var(--chk)}
+.club{display:flex;gap:12px;align-items:center;padding:12px}
+.club .ico{width:46px;height:46px;border-radius:15px;font-size:22px}
+.club .tx{flex:1}.club b{display:block;font-size:15px}.club small{color:var(--muted);font-size:12px;display:flex;gap:4px;align-items:center}
+.join{height:34px;min-width:72px;padding:0 14px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:13px;display:flex;gap:4px;align-items:center;justify-content:center;white-space:nowrap;transition:background .3s,color .3s,transform .2s}
+.join.on{background:var(--mintBg);color:var(--mintInk)}
+.join.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.12)}}
+</style>
+
+<style>
+/* profile, search, interests */
+.pcard{background:var(--card);border-radius:34px;padding:8px;border:1px solid var(--line2);box-shadow:0 1px 2px var(--shadow),0 10px 30px var(--shadow)}
+.ph-head{position:relative;height:212px}
+.cover{position:absolute;inset:0 0 auto 0;height:150px;border-radius:26px;overflow:hidden;background:radial-gradient(60px 34px at 22% 60%,var(--cloud),transparent 70%),radial-gradient(90px 46px at 40% 48%,var(--cloud),transparent 70%),radial-gradient(80px 40px at 62% 66%,var(--cloud),transparent 70%),radial-gradient(70px 36px at 82% 40%,var(--cloud),transparent 70%),radial-gradient(120px 50px at 50% 100%,var(--cloud),transparent 70%),var(--coverBg)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(50px 30px at 30% 38%,var(--cloud),transparent 70%),radial-gradient(64px 32px at 72% 56%,var(--cloud),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(26px)}}
+.connect{position:absolute;right:10px;top:10px;height:40px;padding:0 16px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;display:flex;gap:6px;align-items:center;box-shadow:0 4px 14px rgba(15,23,42,.1);transition:background .3s,color .3s}
+.connect.on{background:var(--primary);color:#fff}
+.ring{position:absolute;left:50%;top:92px;width:116px;height:116px;margin-left:-58px}
+.ring svg{position:absolute;inset:0;transform:rotate(110deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring circle:first-child{stroke:var(--ring0)}
+.ring .arc2{stroke:url(#rg);stroke-dasharray:345;stroke-dashoffset:345;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.85,.2,1) .2s}
+.ring .me{position:absolute;inset:11px;border:4px solid var(--card)}
+.lv{position:absolute;left:50%;margin-left:24px;top:182px;padding:3px 9px;border-radius:999px;background:var(--tab);color:#fff;font-size:11px;font-weight:700;border:2px solid var(--card);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1.2s}
+.pinfo{text-align:center;padding:4px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pinfo h2{margin:0;font-size:23px;font-weight:600;letter-spacing:-.01em}
+.pinfo p{margin:0;color:var(--muted);font-size:14px;text-wrap:balance}
+.exp{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.bars{display:flex;gap:2px}.bars i{width:3px;height:12px;border-radius:2px;background:var(--track);transition:background .3s}
+.exp b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--stats);border:1px solid var(--line2);border-radius:24px;padding:14px 6px;text-align:center}
+.stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stats small{color:var(--muted);font-size:12px}
+.soc{display:flex;justify-content:center;gap:28px;padding:10px 0 4px}
+.soc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;transition:background .2s}
+.soc button:active{background:var(--field)}
+.acad .pp{padding:12px 16px}
+.sbar{display:flex;gap:10px;align-items:center}.sbar .search{flex:1}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
+.res{display:flex;gap:12px;align-items:center;padding:12px 0;cursor:pointer}
+.res .tx{flex:1}.res b{display:block;font-size:15px}.res small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.why{font-size:12px;margin-top:4px;display:flex;gap:4px;align-items:center}.why i{color:var(--softInk)}
+.add{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--primary);color:var(--softInk);display:grid;place-items:center;font-size:17px;flex:none;transition:background .25s,color .25s,transform .2s}
+.add.on{background:var(--primary);color:#fff}.add:active{transform:scale(.9)}
+.sec-t{font-size:12px;font-weight:700;color:var(--muted);margin:2px 0 8px}
+.sug{display:flex;flex-wrap:wrap;gap:8px}
+.ichip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;background:var(--soft);color:var(--softInk);font-weight:600;font-size:13px;animation:pop .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*40ms)}
+.ichip.same{background:var(--mintBg);color:var(--mintInk)}
+.ichip.addc{background:var(--card);border:1.5px dashed var(--line);color:var(--softInk)}
+.shared{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--mintBg);color:var(--mintInk);font-size:13px;font-weight:600}
+.shared i{font-size:18px}
+</style>
+
+<style>
+/* tab bar, overlays, create */
+.tabbar{position:absolute;left:16px;right:16px;bottom:18px;height:64px;border-radius:999px;background:var(--tab);display:flex;align-items:center;justify-content:space-between;padding:0 8px;box-shadow:0 10px 30px rgba(11,21,48,.3);z-index:5;transition:background .4s}
+.ind{position:absolute;top:8px;left:0;height:48px;border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.3,1.25,.5,1)}
+.tab{position:relative;z-index:1;height:48px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;color:#8FA3CC;font-size:22px;transition:color .3s}
+.tab .lb{display:none;font-size:13px;font-weight:700;white-space:nowrap}
+.tab.on{color:#0B1530;padding:0 16px 0 13px}.tab.on .lb{display:inline;animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+.fab{width:48px;height:48px;border-radius:50%;background:#2B55E0;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(43,85,224,.45);position:relative;z-index:1;transition:transform .2s;flex:none}
+.fab:active{transform:scale(.9) rotate(90deg)}
+#create{transform:translateY(100%);z-index:8}
+#create.on{transform:none}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-weight:700;text-align:left;transition:background .25s,color .25s,transform .15s}
+.type .ico{width:36px;height:36px;font-size:18px;border-radius:11px;transition:background .25s,color .25s}
+.type.on{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 20px rgba(10,42,94,.25)}
+.type.on .ico{background:rgba(255,255,255,.16);color:#fff}
+.form .row{display:flex;gap:12px;align-items:center;padding:10px 16px}
+.form .row>i{font-size:19px;color:var(--muted)}
+.form label{flex:1;display:flex;flex-direction:column;font-size:11px;font-weight:600;color:var(--muted)}
+.form label input{border:0;outline:none;background:none;font-size:16px;font-weight:600;color:var(--ink);padding:2px 0}
+.form .row>b{flex:1;font-weight:600}
+.stp{display:flex;align-items:center;gap:12px;padding:4px;border-radius:999px;background:var(--field);font-weight:700;font-variant-numeric:tabular-nums}
+.stp button{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center}.stp button:last-child{background:var(--primary);color:#fff}
+.tgl{width:48px;height:28px;border-radius:999px;background:var(--track);padding:3px;transition:background .25s;flex:none}
+.tgl i{display:block;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.tgl.on{background:#2B55E0}.tgl.on i{transform:translateX(20px)}
+.swipe{height:58px;border-radius:999px;padding:5px;background:linear-gradient(90deg,#2B55E0,#6E8BFF);position:relative;display:flex;align-items:center;box-shadow:0 10px 24px rgba(43,85,224,.35);user-select:none;touch-action:none;overflow:hidden;flex:none}
+.swipe span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;pointer-events:none;padding-left:40px;background:linear-gradient(90deg,rgba(255,255,255,.65) 0%,#fff 40%,rgba(255,255,255,.65) 60%) 0 0/200% 100% text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.swipe .k{width:48px;height:48px;border-radius:50%;background:#fff;color:#2B55E0;display:grid;place-items:center;font-size:20px;position:relative;z-index:1;cursor:grab}
+.done{position:absolute;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.done.on{opacity:1}
+.done div{width:84px;height:84px;border-radius:50%;background:var(--chk);color:#fff;font-size:42px;display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.done.on div{transform:scale(1)}
+.done b{font-size:18px}
+.toast{position:absolute;left:50%;top:52px;z-index:30;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#0B1530;color:#fff;padding:11px 16px;border-radius:18px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .3s;width:max-content;max-width:92%;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.phone[data-theme=dark] .toast{background:#E8ECF6;color:#0B1530}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{color:var(--chk);font-size:17px;flex:none}
+.picker{position:absolute;inset:0;z-index:25;pointer-events:none}
+.picker .bk{position:absolute;inset:0;background:rgba(5,10,25,.45);opacity:0;transition:opacity .3s}
+.picker:not(.on) .pn{visibility:hidden;transition:transform .45s cubic-bezier(.2,.85,.2,1),visibility 0s .45s}
+.picker .pn{position:absolute;left:0;right:0;bottom:0;max-height:76%;background:var(--card);border-radius:28px 28px 0 0;padding:10px 16px 24px;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column}
+.picker.on{pointer-events:auto}.picker.on .bk{opacity:1}.picker.on .pn{transform:none}
+.ipanel .pn{max-height:86%}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px;flex:none}
+.pn h3{margin:0 0 10px;font-size:18px}
+.pn .list{overflow-y:auto;scrollbar-width:none}
+.opt{display:flex;gap:12px;align-items:center;width:100%;padding:10px 4px;text-align:left;font-weight:600;border-radius:14px}
+.opt .ico{width:36px;height:36px;font-size:16px;font-weight:800}
+.opt span:not(.ico){flex:1}.opt>i{color:var(--softInk);font-size:20px}
+.opt:active{background:var(--field)}
+.igrp{margin-bottom:14px}.igrp .chip i{font-size:15px}
+.newi{display:flex;gap:8px;margin:0 0 14px}
+.newi input{flex:1;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 14px;font-size:16px;outline:none}
+.newi input:focus{border-color:#2B55E0}
+.newi button{height:44px;padding:0 16px;border-radius:14px;background:var(--primary);color:#fff;font-weight:700}
+.ft2{display:flex;gap:10px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.ft2 span{flex:1;color:var(--muted);font-size:13px}.ft2 .btn{width:auto;padding:0 28px;height:46px;font-size:15px}
+</style>
+
+<style>
+/* club + event pages */
+.band{height:150px;border-radius:26px;position:relative;display:grid;place-items:center;color:#fff;font-size:66px;overflow:hidden;flex:none}
+.band::before,.band::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.band::before{width:180px;height:180px;left:-50px;top:-70px}.band::after{width:120px;height:120px;right:-30px;bottom:-50px}
+.band i{position:relative;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.dchip{position:absolute;left:12px;top:12px;z-index:1;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.chero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:-50px;position:relative;z-index:1}
+.bigico{width:76px;height:76px;border-radius:24px;background:var(--card);display:grid;place-items:center;font-size:36px;color:var(--softInk);box-shadow:0 8px 24px var(--shadow);border:4px solid var(--bg)}
+.chero h2,.etitle{margin:4px 0 0;font-size:23px;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+.chero small{color:var(--muted)}
+.acts2{display:flex;gap:10px;width:100%}
+.acts2 .btn{flex:1;height:48px;font-size:15px}
+.acts2 .btn.on{background:var(--chk);box-shadow:0 8px 20px rgba(34,197,94,.3)}
+.acts2 .round{width:48px;height:48px;font-size:20px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.about{padding:16px;font-size:14px;line-height:1.5}
+.irow{display:flex;gap:12px;align-items:center;padding:12px 16px;width:100%;text-align:left}
+.irow .ico{width:38px;height:38px;font-size:19px}
+.irow .tx{flex:1}.irow small{display:block;color:var(--muted);font-size:12px}.irow b{font-size:15px}
+.irow>i{color:var(--muted)}
+.avline{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.avline .avs{display:flex}.avline .av{border:2px solid var(--bg);margin-left:-9px}.avline .av:first-child{margin-left:0}
+.card.club,.ann{cursor:pointer}
+.ev .date.fut small{color:var(--muted)}
+/* connections + help editor */
+.stats .sbtn{border-radius:16px;padding:2px 0;transition:background .2s}
+.stats .sbtn:active{background:var(--line2)}
+.mutual{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:var(--muted);padding:10px 0 0;width:100%}
+.mutual .avs{display:flex}.mutual .av{border:2px solid var(--card);margin-left:-8px}.mutual .av:first-child{margin-left:0}
+.chead{display:flex;align-items:center;gap:10px}.chead b{display:block;font-size:17px}.chead small{color:var(--muted);font-size:12px}
+.crow{display:flex;gap:12px;align-items:center;padding:11px 0;cursor:pointer}
+.crow .tx{flex:1}.crow b{display:block;font-size:15px}.crow small{display:block;color:var(--muted);font-size:12px}
+.connect.pend,.add.pend{background:var(--field);color:var(--muted);border-color:var(--line)}
+.youb{font-size:12px;font-weight:700;color:var(--muted);padding:0 6px}
+/* photo + cover editing */
+.cover.custom::after{display:none}
+.covbtn{position:absolute;left:10px;top:10px;height:36px;padding:0 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center;box-shadow:0 4px 14px rgba(15,23,42,.1);z-index:1}
+.ring[data-a]{cursor:pointer}
+.cam{position:absolute;left:50%;margin-left:-60px;top:176px;width:32px;height:32px;border-radius:50%;background:#2B55E0;color:#fff;display:grid;place-items:center;border:2px solid var(--card);font-size:15px;z-index:2;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1.1s}
+.avwrap{position:relative;flex:none;border-radius:50%}
+.camb{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#2B55E0;color:#fff;display:grid;place-items:center;font-size:12px;border:2px solid var(--card)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pre{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;align-items:center}
+.pre span{width:100%;height:54px;border-radius:14px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.pre.on span{outline-color:#2B55E0}
+.crop{position:absolute;inset:0;z-index:40;background:#05080F;color:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .3s,transform .35s cubic-bezier(.2,.85,.2,1)}
+.crop.on{opacity:1;pointer-events:auto;transform:none}
+.ctop{padding:56px 16px 10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.ctop b{font-size:15px;text-align:center}
+.ctop .cc{justify-self:start;color:#B9C6E4;font-weight:500}
+.ctop .cs{justify-self:end;height:36px;padding:0 18px;border-radius:999px;background:#2B55E0;font-weight:700}
+.cstage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.cstage:active{cursor:grabbing}
+#cimg{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-select:none;pointer-events:none;transform-origin:center;will-change:transform}
+.cmask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px rgba(5,8,15,.64);border:2px solid rgba(255,255,255,.92);pointer-events:none;border-radius:22px;transition:width .3s,height .3s}
+.cmask::before,.cmask::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.22);border-width:0 1px;left:33.33%;right:33.33%}
+.cmask::after{border-width:1px 0;left:0;right:0;top:33.33%;bottom:33.33%}
+.crop[data-kind=avatar] .cmask{border-radius:50%}
+.crop[data-kind=avatar] .cmask::before,.crop[data-kind=avatar] .cmask::after{display:none}
+.cbot{display:flex;gap:12px;align-items:center;padding:18px 26px 6px;font-size:18px}
+.cbot input{flex:1;accent-color:#2B55E0;height:28px}
+.cbot button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.chint{text-align:center;font-size:12px;opacity:.62;padding:4px 24px 30px}
+</style>
+
+<script>
+{
+const LOGO = "logo.png";
+/* ---------- language ---------- */
+const L = {
+en: {
+ side_p:"Working prototype of the Telegram mini app for the Webster Tashkent community. Everything on the phone is tappable.",
+ side0:"Continue with Telegram and set up your profile", side1:"Tap “I’m in” on the football post", side2:"Browse your networks and every other major", side3:"Search anyone by name, major or interest", side4:"Join a club and RSVP to a workshop", side5:"Press + and swipe to publish a post", side6:"Switch language and dark mode in ⋯ settings",
+ side_small:"Names, numbers and events are sample content.",
+ close:"Close", mini:"mini app", tab_home:"Home", tab_net:"Networks", tab_clubs:"Clubs", tab_me:"Profile",
+ w_title:"Your Webster community, in one place", w_sub:"Find people in your major, join clubs and see what’s happening on campus today.", students:"Students", alumni:"Alumni", clubs:"Clubs", w_btn:"Continue with Telegram", w_foot:"For students & alumni of Webster University Tashkent",
+ step:"Step 2 of 3", s_title:"Tell us about you", s_sub:"This is how other Webster students will find you.", name_lbl:"Name or nickname", iam:"I am a", major:"Major", minor:"Minor", second:"Second major", seg_sec:"Second major", seg_min:"Minor", s_note:"You’ll join both the {a} and {b} networks.", cont:"Continue", ch_major:"Choose your major", ch_minor:"Choose your minor", ch_second:"Choose your second major",
+ y_Freshman:"Freshman", y_Sophomore:"Sophomore", y_Junior:"Junior", y_Senior:"Senior", y_Graduate:"Graduate", y_Alumni:"Alumni",
+ hello:"Good evening,", search_ph:"Search people, majors, interests…", need:"Need {n} players", spots:"{n} spots left", going:"{n} going", in:"I’m in", youre_in:"You’re in", by:"posted by {n}", you:"you", tt:"Today & tomorrow", see_all:"See all", your_nets:"Your networks", open:"Open", maj_s:"Major", min_s:"Minor", sec_s:"2nd major", fol_s:"Following", today:"TODAY", tmrw:"TMRW",
+ seed_title:"Football 5v5 tonight — who’s in?", seed_when:"Today · 18:00", seed_where:"Sports hall",
+ ev:["Pitch Deck Workshop","Movie night: The Social Network","Model UN prep session","Career talk with alumni"], evm:["Business Club · Room 304","Media & Photo Club · Auditorium","Debate & MUN · Library hall","Alumni Network · Auditorium"],
+ nets:"Networks", my_nets:"My networks", all_nets:"All networks", all_sub:"Every major at Webster has its own network.", stat:"{a} students · {b} alumni · {c} mentors", members:"{n} members", gchat:"Group chat", ask:"Ask", mentors:"Mentors", newweek:"{n} new this week", ur_major:"your major", ur_minor:"your minor", ur_second:"your 2nd major", ur_follow:"you follow it",
+ f_All:"All", f_Seniors:"Seniors", f_Alumni:"Alumni", f_Can:"Can help", f_Fresh:"Freshmen", ask_t:"Ask someone who’s been there", mentor:"Mentor", newhere:"New here", canhelp:"Can help: {x}", noone:"No one here yet", back_all:"All networks", follow:"Follow", following:"Following",
+ clubs_t:"Clubs", c_All:"All", c_Academic:"Academic", c_Sports:"Sports", c_Arts:"Arts", c_Volunteering:"Volunteering", coord:"Coordinator announcement · {c}", ws:"Pitch Deck Workshop — bring your startup idea", ws_when:"Thu, 16:00 · Room 304", illgo:"I’ll go", goingl:"Going", join:"Join", joined:"Joined",
+ cl:["Business Club","Debate & MUN Society","Football Club","Basketball Club","Media & Photo Club","Music Club","Charity Club","Eco Club"],
+ edit:"Edit", connect:"Connect", connected:"Connected", exp:"exp.", st_conn:"Connections", st_clubs:"Clubs", st_events:"Events", classof:"Class of {y}", bio_minor:"{a} major, {b} minor.", bio_second:"{a} and {b} double major.", interests:"Interests", add:"Add", int_empty:"Add interests so people with the same vibe can find you.", canhelp_t:"Can help with", msg_tg:"Message on Telegram", both:"You both like {x}", profile:"Profile", settings:"Settings",
+ job1:"Brand manager at a retail group", job2:"Analyst at an international NGO", job3:"HR specialist at a tech company", job4:"Software engineer at a fintech",
+ search_ph2:"Name, major, interest…", sf_All:"All", sf_Students:"Students", sf_Alumni:"Alumni", sf_Same:"Same interests", try:"Try searching", tries:["Model UN","Football","Computer Science","Alumni","Startups","Photography"], pymk:"People you may know", found1:"1 person found", foundn:"{n} people found", nomatch:"No one matches “{q}”.", nomatch2:"Try a name, a major or an interest.", why_int:"Interests: {x}", why_both:"You both like {x}",
+ your_int:"Your interests", pick10:"Pick up to 10. They show on your profile and help people find you.", own_ph:"Add your own, e.g. Calligraphy", add_btn:"Add", selcount:"{n} of 10 selected", save:"Save", g_Sports:"Sports", g_Creative:"Creative", g_Career:"Career", g_Campus:"Campus life", g_Own:"Your own",
+ new_post:"New post", what:"What are you posting?", ty0:"Need players", ty1:"Event", ty2:"Workshop", ty3:"Study group", f_title:"Title", f_when:"When", f_where:"Where", players:"Players needed", spots_l:"Spots", show_home:"Show on Home feed", swipe:"Swipe to publish", posted:"Posted to Home feed", def0:"Football 5v5 tonight", def1:"Movie night", def2:"Excel basics workshop", def3:"Midterm study session", def_when:"Today, 18:00", def_where:"Sports hall",
+ theme:"Appearance", light:"Light", dark:"Dark", system:"System", lang:"Language",
+ t_welcome:"Welcome to WeConnect, {n}!", t_in:"You’re in! The organiser has been notified", t_out:"You left the game", t_added:"Added to the {c} Telegram group", t_left:"You left {c}", t_rsvp:"You’re going — reminder set for Thu 15:30", t_rsvp0:"RSVP cancelled", t_conn:"Connection request sent to {n}", t_conn0:"Request to {n} withdrawn", t_int:"Interests saved to your profile", t_chat:"Opening chat with {n} in Telegram…", t_group:"Opening the network’s Telegram group…", t_ask:"Your question goes to seniors & mentors", t_open:"Opening {x}…", t_saved:"Saved “{x}” to your plans", t_bell:"2 new: Jasur joined your game, Business Club posted", t_close:"In Telegram this closes the mini app", t_csearch:"Club search is coming soon", t_max:"You can pick up to 10 interests", t_live:"Your post is live on Home", t_net:"Posted to your network", t_follow:"You now follow the {x} network", t_unfollow:"You unfollowed {x}", t_lang:"Language: English", t_dark:"Dark mode on", t_light:"Light mode on"
+},
+ru: {
+ side_p:"Рабочий прототип Telegram мини-приложения для сообщества Webster Tashkent. На телефоне всё нажимается.",
+ side0:"Нажмите «Продолжить с Telegram» и заполните профиль", side1:"Нажмите «Я в деле» на посте про футбол", side2:"Откройте свои сети и сети других мейджоров", side3:"Найдите любого по имени, мейджору или интересу", side4:"Вступите в клуб и запишитесь на воркшоп", side5:"Нажмите + и смахните, чтобы опубликовать пост", side6:"Смените язык и тёмную тему в настройках ⋯",
+ side_small:"Имена, цифры и события — примерные.",
+ close:"Закрыть", mini:"мини-приложение", tab_home:"Главная", tab_net:"Сети", tab_clubs:"Клубы", tab_me:"Профиль",
+ w_title:"Сообщество Webster — в одном месте", w_sub:"Находите людей из своего мейджора, вступайте в клубы и смотрите, что происходит в кампусе сегодня.", students:"Студенты", alumni:"Выпускники", clubs:"Клубы", w_btn:"Продолжить с Telegram", w_foot:"Для студентов и выпускников Webster University Tashkent",
+ step:"Шаг 2 из 3", s_title:"Расскажите о себе", s_sub:"Так вас будут находить другие студенты Webster.", name_lbl:"Имя или никнейм", iam:"Я учусь", major:"Мейджор", minor:"Минор", second:"Второй мейджор", seg_sec:"Второй мейджор", seg_min:"Минор", s_note:"Вы попадёте в сети «{a}» и «{b}».", cont:"Продолжить", ch_major:"Выберите мейджор", ch_minor:"Выберите минор", ch_second:"Выберите второй мейджор",
+ y_Freshman:"1 курс", y_Sophomore:"2 курс", y_Junior:"3 курс", y_Senior:"4 курс", y_Graduate:"Магистратура", y_Alumni:"Выпускник",
+ hello:"Добрый вечер,", search_ph:"Люди, мейджоры, интересы…", need:"Нужно ещё {n}", spots:"Осталось мест: {n}", going:"Идут: {n}", in:"Я в деле", youre_in:"Вы в деле", by:"автор: {n}", you:"вы", tt:"Сегодня и завтра", see_all:"Все", your_nets:"Ваши сети", open:"Открыть", maj_s:"Мейджор", min_s:"Минор", sec_s:"2-й мейджор", fol_s:"Подписка", today:"СЕГОДНЯ", tmrw:"ЗАВТРА",
+ seed_title:"Футбол 5×5 сегодня — кто в деле?", seed_when:"Сегодня · 18:00", seed_where:"Спортзал",
+ ev:["Воркшоп по питч-декам","Киновечер: «Социальная сеть»","Подготовка к Модели ООН","Разговор о карьере с выпускниками"], evm:["Бизнес-клуб · Кабинет 304","Медиа и фото клуб · Актовый зал","Дебаты и Модель ООН · Зал библиотеки","Сеть выпускников · Актовый зал"],
+ nets:"Сети", my_nets:"Мои сети", all_nets:"Все сети", all_sub:"У каждого мейджора в Webster есть своя сеть.", stat:"{a} студентов · {b} выпускников · {c} менторов", members:"{n} участников", gchat:"Группа", ask:"Спросить", mentors:"Менторы", newweek:"{n} новых за неделю", ur_major:"ваш мейджор", ur_minor:"ваш минор", ur_second:"ваш 2-й мейджор", ur_follow:"вы подписаны",
+ f_All:"Все", f_Seniors:"4 курс", f_Alumni:"Выпускники", f_Can:"Помогут", f_Fresh:"1 курс", ask_t:"Спросите тех, кто уже прошёл этот путь", mentor:"Ментор", newhere:"Новенький", canhelp:"Поможет: {x}", noone:"Пока никого нет", back_all:"Все сети", follow:"Подписаться", following:"Подписка",
+ clubs_t:"Клубы", c_All:"Все", c_Academic:"Учёба", c_Sports:"Спорт", c_Arts:"Искусство", c_Volunteering:"Волонтёрство", coord:"Объявление координатора · {c}", ws:"Воркшоп по питч-декам — приходите со своей идеей стартапа", ws_when:"Чт, 16:00 · Кабинет 304", illgo:"Я приду", goingl:"Иду", join:"Вступить", joined:"Вы в клубе",
+ cl:["Бизнес-клуб","Дебаты и Модель ООН","Футбольный клуб","Баскетбольный клуб","Медиа и фото клуб","Музыкальный клуб","Благотворительный клуб","Эко-клуб"],
+ edit:"Изменить", connect:"Добавить", connected:"В контактах", exp:"опыт", st_conn:"Контакты", st_clubs:"Клубы", st_events:"События", classof:"Выпуск {y}", bio_minor:"Мейджор — {a}, минор — {b}.", bio_second:"Два мейджора: {a} и {b}.", interests:"Интересы", add:"Добавить", int_empty:"Добавьте интересы, чтобы вас находили люди со схожими увлечениями.", canhelp_t:"Могу помочь с", msg_tg:"Написать в Telegram", both:"У вас общее: {x}", profile:"Профиль", settings:"Настройки",
+ job1:"Бренд-менеджер в ритейл-компании", job2:"Аналитик в международной НКО", job3:"HR-специалист в IT-компании", job4:"Разработчик в финтех-компании",
+ search_ph2:"Имя, мейджор, интерес…", sf_All:"Все", sf_Students:"Студенты", sf_Alumni:"Выпускники", sf_Same:"Общие интересы", try:"Попробуйте найти", tries:["Модель ООН","Футбол","Компьютерные науки","Выпускник","Стартапы","Фотография"], pymk:"Возможно, вы знакомы", found1:"Найден 1 человек", foundn:"Найдено людей: {n}", nomatch:"По запросу «{q}» никого нет.", nomatch2:"Попробуйте имя, мейджор или интерес.", why_int:"Интересы: {x}", why_both:"У вас общее: {x}",
+ your_int:"Ваши интересы", pick10:"Выберите до 10. Они появятся в профиле и помогут людям вас найти.", own_ph:"Свой вариант, например Каллиграфия", add_btn:"Добавить", selcount:"Выбрано {n} из 10", save:"Сохранить", g_Sports:"Спорт", g_Creative:"Творчество", g_Career:"Карьера", g_Campus:"Жизнь кампуса", g_Own:"Свои",
+ new_post:"Новый пост", what:"Что публикуете?", ty0:"Нужны игроки", ty1:"Событие", ty2:"Воркшоп", ty3:"Учебная группа", f_title:"Название", f_when:"Когда", f_where:"Где", players:"Нужно игроков", spots_l:"Мест", show_home:"Показать на главной", swipe:"Смахните, чтобы опубликовать", posted:"Опубликовано на главной", def0:"Футбол 5×5 сегодня", def1:"Киновечер", def2:"Воркшоп по Excel", def3:"Подготовка к мидтерму", def_when:"Сегодня, 18:00", def_where:"Спортзал",
+ theme:"Оформление", light:"Светлая", dark:"Тёмная", system:"Системная", lang:"Язык",
+ t_welcome:"Добро пожаловать в WeConnect, {n}!", t_in:"Вы в деле! Организатор получил уведомление", t_out:"Вы вышли из игры", t_added:"Вас добавили в Telegram-группу: {c}", t_left:"Вы вышли: {c}", t_rsvp:"Вы идёте — напомним в чт в 15:30", t_rsvp0:"Запись отменена", t_conn:"Запрос отправлен: {n}", t_conn0:"Запрос отменён: {n}", t_int:"Интересы сохранены в профиле", t_chat:"Открываем чат с {n} в Telegram…", t_group:"Открываем Telegram-группу сети…", t_ask:"Вопрос уйдёт старшекурсникам и менторам", t_open:"Открываем {x}…", t_saved:"«{x}» добавлено в ваши планы", t_bell:"2 новых: Jasur идёт на игру, Бизнес-клуб опубликовал пост", t_close:"В Telegram эта кнопка закрывает мини-приложение", t_csearch:"Поиск по клубам скоро появится", t_max:"Можно выбрать до 10 интересов", t_live:"Ваш пост уже на главной", t_net:"Опубликовано в вашей сети", t_follow:"Вы подписались на сеть «{x}»", t_unfollow:"Вы отписались от «{x}»", t_lang:"Язык: русский", t_dark:"Тёмная тема включена", t_light:"Светлая тема включена"
+},
+uz: {
+ side_p:"Webster Tashkent hamjamiyati uchun Telegram mini ilovasining ishlaydigan prototipi. Telefondagi hamma narsani bosish mumkin.",
+ side0:"«Telegram orqali davom etish»ni bosing va profilingizni to‘ldiring", side1:"Futbol postida «Men ham»ni bosing", side2:"O‘z tarmoqlaringizni va boshqa yo‘nalishlarni ko‘ring", side3:"Istalgan odamni ismi, yo‘nalishi yoki qiziqishi bo‘yicha toping", side4:"Klubga qo‘shiling va seminarga yoziling", side5:"+ ni bosing va postni surib e’lon qiling", side6:"⋯ sozlamalarida til va tungi rejimni almashtiring",
+ side_small:"Ismlar, raqamlar va tadbirlar namuna sifatida berilgan.",
+ close:"Yopish", mini:"mini ilova", tab_home:"Asosiy", tab_net:"Tarmoqlar", tab_clubs:"Klublar", tab_me:"Profil",
+ w_title:"Webster hamjamiyati — bir joyda", w_sub:"O‘z yo‘nalishingizdagi odamlarni toping, klublarga qo‘shiling va bugun kampusda nima bo‘layotganini ko‘ring.", students:"Talabalar", alumni:"Bitiruvchilar", clubs:"Klublar", w_btn:"Telegram orqali davom etish", w_foot:"Webster University Tashkent talabalari va bitiruvchilari uchun",
+ step:"2-qadam, jami 3 ta", s_title:"O‘zingiz haqingizda", s_sub:"Boshqa Webster talabalari sizni shunday topadi.", name_lbl:"Ism yoki taxallus", iam:"Men", major:"Asosiy yo‘nalish", minor:"Minor", second:"Ikkinchi yo‘nalish", seg_sec:"Ikkinchi yo‘nalish", seg_min:"Minor", s_note:"Siz «{a}» va «{b}» tarmoqlariga qo‘shilasiz.", cont:"Davom etish", ch_major:"Asosiy yo‘nalishni tanlang", ch_minor:"Minorni tanlang", ch_second:"Ikkinchi yo‘nalishni tanlang",
+ y_Freshman:"1-kurs", y_Sophomore:"2-kurs", y_Junior:"3-kurs", y_Senior:"4-kurs", y_Graduate:"Magistratura", y_Alumni:"Bitiruvchi",
+ hello:"Xayrli kech,", search_ph:"Odamlar, yo‘nalishlar, qiziqishlar…", need:"Yana {n} kishi kerak", spots:"{n} ta joy qoldi", going:"{n} kishi boradi", in:"Men ham", youre_in:"Qo‘shildingiz", by:"muallif: {n}", you:"siz", tt:"Bugun va ertaga", see_all:"Barchasi", your_nets:"Tarmoqlaringiz", open:"Ochish", maj_s:"Major", min_s:"Minor", sec_s:"2-yo‘nalish", fol_s:"Obuna", today:"BUGUN", tmrw:"ERTAGA",
+ seed_title:"Bugun kechqurun futbol 5×5 — kim qo‘shiladi?", seed_when:"Bugun · 18:00", seed_where:"Sport zali",
+ ev:["Pitch deck bo‘yicha seminar","Kino kechasi: «Ijtimoiy tarmoq»","Model BMTga tayyorgarlik","Bitiruvchilar bilan karyera suhbati"], evm:["Biznes klubi · 304-xona","Media va foto klubi · Majlislar zali","Munozara va Model BMT · Kutubxona zali","Bitiruvchilar tarmog‘i · Majlislar zali"],
+ nets:"Tarmoqlar", my_nets:"Mening tarmoqlarim", all_nets:"Barcha tarmoqlar", all_sub:"Webster’dagi har bir yo‘nalishning o‘z tarmog‘i bor.", stat:"{a} talaba · {b} bitiruvchi · {c} mentor", members:"{n} a’zo", gchat:"Guruh chati", ask:"So‘rash", mentors:"Mentorlar", newweek:"Bu hafta {n} yangi a’zo", ur_major:"asosiy yo‘nalishingiz", ur_minor:"minoringiz", ur_second:"ikkinchi yo‘nalishingiz", ur_follow:"obuna bo‘lgansiz",
+ f_All:"Barchasi", f_Seniors:"4-kurs", f_Alumni:"Bitiruvchilar", f_Can:"Yordam beradi", f_Fresh:"1-kurs", ask_t:"Bu yo‘ldan o‘tganlardan so‘rang", mentor:"Mentor", newhere:"Yangi talaba", canhelp:"Yordam beradi: {x}", noone:"Hozircha hech kim yo‘q", back_all:"Barcha tarmoqlar", follow:"Obuna bo‘lish", following:"Obunasiz",
+ clubs_t:"Klublar", c_All:"Barchasi", c_Academic:"O‘quv", c_Sports:"Sport", c_Arts:"San’at", c_Volunteering:"Volontyorlik", coord:"Koordinator e’loni · {c}", ws:"Pitch deck seminari — startap g‘oyangizni olib keling", ws_when:"Pay, 16:00 · 304-xona", illgo:"Boraman", goingl:"Yozildingiz", join:"Qo‘shilish", joined:"A’zosiz",
+ cl:["Biznes klubi","Munozara va Model BMT","Futbol klubi","Basketbol klubi","Media va foto klubi","Musiqa klubi","Xayriya klubi","Eko klub"],
+ edit:"Tahrirlash", connect:"Bog‘lanish", connected:"Bog‘langan", exp:"tajriba", st_conn:"Aloqalar", st_clubs:"Klublar", st_events:"Tadbirlar", classof:"{y}-yil bitiruvchisi", bio_minor:"Asosiy yo‘nalish — {a}, minor — {b}.", bio_second:"Ikki yo‘nalish: {a} va {b}.", interests:"Qiziqishlar", add:"Qo‘shish", int_empty:"Sizga o‘xshagan odamlar topishi uchun qiziqishlaringizni qo‘shing.", canhelp_t:"Yordam bera oladi", msg_tg:"Telegram’da yozish", both:"Umumiy qiziqishlar: {x}", profile:"Profil", settings:"Sozlamalar",
+ job1:"Chakana savdo kompaniyasida brend-menejer", job2:"Xalqaro NNTda tahlilchi", job3:"IT kompaniyada HR mutaxassisi", job4:"Fintech kompaniyada dasturchi",
+ search_ph2:"Ism, yo‘nalish, qiziqish…", sf_All:"Barchasi", sf_Students:"Talabalar", sf_Alumni:"Bitiruvchilar", sf_Same:"Umumiy qiziqishlar", try:"Qidirib ko‘ring", tries:["Model BMT","Futbol","Kompyuter fanlari","Bitiruvchi","Startaplar","Fotografiya"], pymk:"Tanish bo‘lishingiz mumkin", found1:"1 kishi topildi", foundn:"{n} kishi topildi", nomatch:"«{q}» bo‘yicha hech kim topilmadi.", nomatch2:"Ism, yo‘nalish yoki qiziqishni yozib ko‘ring.", why_int:"Qiziqishlari: {x}", why_both:"Umumiy: {x}",
+ your_int:"Qiziqishlaringiz", pick10:"10 tagacha tanlang. Ular profilingizda ko‘rinadi va odamlarga sizni topishga yordam beradi.", own_ph:"O‘zingiznikini qo‘shing, masalan: Xattotlik", add_btn:"Qo‘shish", selcount:"10 tadan {n} tasi tanlandi", save:"Saqlash", g_Sports:"Sport", g_Creative:"Ijod", g_Career:"Karyera", g_Campus:"Kampus hayoti", g_Own:"O‘zingizniki",
+ new_post:"Yangi post", what:"Nimani e’lon qilasiz?", ty0:"O‘yinchilar kerak", ty1:"Tadbir", ty2:"Seminar", ty3:"O‘quv guruhi", f_title:"Sarlavha", f_when:"Qachon", f_where:"Qayerda", players:"Nechta o‘yinchi kerak", spots_l:"Joylar", show_home:"Bosh sahifada ko‘rsatish", swipe:"E’lon qilish uchun suring", posted:"Bosh sahifaga joylandi", def0:"Bugun futbol 5×5", def1:"Kino kechasi", def2:"Excel bo‘yicha seminar", def3:"Oraliq imtihonga tayyorgarlik", def_when:"Bugun, 18:00", def_where:"Sport zali",
+ theme:"Ko‘rinish", light:"Yorug‘", dark:"Tungi", system:"Tizim", lang:"Til",
+ t_welcome:"WeConnect’ga xush kelibsiz, {n}!", t_in:"Qo‘shildingiz! Tashkilotchiga xabar yuborildi", t_out:"Siz o‘yindan chiqdingiz", t_added:"Telegram guruhiga qo‘shildingiz: {c}", t_left:"Klubdan chiqdingiz: {c}", t_rsvp:"Yozildingiz — payshanba 15:30 da eslatamiz", t_rsvp0:"Yozilish bekor qilindi", t_conn:"So‘rov yuborildi: {n}", t_conn0:"So‘rov bekor qilindi: {n}", t_int:"Qiziqishlar profilingizga saqlandi", t_chat:"{n} bilan Telegram chati ochilmoqda…", t_group:"Tarmoqning Telegram guruhi ochilmoqda…", t_ask:"Savolingiz yuqori kurs talabalari va mentorlarga boradi", t_open:"{x} ochilmoqda…", t_saved:"«{x}» rejalaringizga qo‘shildi", t_bell:"2 ta yangi: Jasur o‘yiningizga qo‘shildi, Biznes klubi post joyladi", t_close:"Telegram’da bu tugma mini ilovani yopadi", t_csearch:"Klublar bo‘yicha qidiruv tez orada", t_max:"10 tagacha qiziqish tanlash mumkin", t_live:"Postingiz bosh sahifada", t_net:"Tarmog‘ingizga joylandi", t_follow:"«{x}» tarmog‘iga obuna bo‘ldingiz", t_unfollow:"«{x}» tarmog‘idan obunani bekor qildingiz", t_lang:"Til: o‘zbekcha", t_dark:"Tungi rejim yoqildi", t_light:"Yorug‘ rejim yoqildi"
+}};
+L.uz.following = "Obuna bo‘lingan";
+Object.assign(L.en, {"ev": ["Pitch Deck Workshop", "Movie night: The Social Network", "Model UN prep session", "Career talk with alumni", "Friday 5v5 league", "Charity bake sale"], "pl": ["Room 304", "Auditorium", "Library hall", "Auditorium", "Sports hall", "Main hall"], "evd": ["Bring your startup idea and leave with a 10-slide deck. Alumni mentors give feedback on every pitch.", "Popcorn, a classic about building a startup at university, and a short discussion after.", "Learn how committees work, practise a short speech and get your country for the spring conference.", "Webster graduates from banking, NGOs and tech share how they found their first job. Q&A at the end.", "Teams of five, 20-minute games. Sign up alone and we’ll put you in a team.", "Bake or buy — every sum goes to winter clothes for kids in partner orphanages."], "cld": ["Case competitions, startup pitches and talks with local founders. Weekly meetups on Thursdays.", "Parliamentary debates and Model UN conferences in Tashkent and abroad. Beginners welcome.", "Friendly 5v5 games every week and the inter-university league in spring.", "Pick-up games, 3×3 tournaments and training twice a week.", "We shoot campus events, run the student Instagram and edit short films together.", "Jam sessions, open mic nights and the end-of-semester concert.", "Fundraisers, orphanage visits and volunteering projects around Tashkent.", "Recycling drives, tree planting and making campus a little greener."], "alumni_net": "Alumni Network", "fri": "FRI", "sat": "SAT", "w_today": "Today", "w_tmrw": "Tomorrow", "w_fri": "Friday", "w_sat": "Saturday", "about_t": "About", "upcoming": "Upcoming events", "no_events": "No upcoming events yet", "coordinator": "Club coordinator", "members_t": "Members you may know", "open_group": "Telegram group", "hostby": "Hosted by", "going_t": "Who’s going", "add_cal": "Add to calendar", "share": "Share", "details": "Details", "t_cal": "Added to your calendar", "t_share": "Opening Telegram share…", "t_going": "You’re going! We’ll remind you 30 min before", "t_notgoing": "You’re no longer going", "my_clubs": "Clubs", "my_events": "Events", "no_clubs": "Not in any clubs yet", "no_evts": "No events yet", "evt": "Event", "club_t": "Club", "nobody": "No one yet — be the first", "side9": "Open any club or event to see who’s in"});
+Object.assign(L.ru, {"ev": ["Воркшоп по питч-декам", "Киновечер: «Социальная сеть»", "Подготовка к Модели ООН", "Разговор о карьере с выпускниками", "Пятничная лига 5×5", "Благотворительная ярмарка выпечки"], "pl": ["Кабинет 304", "Актовый зал", "Зал библиотеки", "Актовый зал", "Спортзал", "Главный холл"], "evd": ["Приходите со своей идеей стартапа и уходите с готовым деком на 10 слайдов. Менторы-выпускники дадут обратную связь каждому.", "Попкорн, классика о том, как строить стартап в университете, и короткое обсуждение после.", "Разберёмся, как работают комитеты, потренируем короткую речь и распределим страны на весеннюю конференцию.", "Выпускники Webster из банков, НКО и IT расскажут, как нашли первую работу. В конце — вопросы и ответы.", "Команды по пять человек, игры по 20 минут. Записывайтесь даже в одиночку — мы найдём вам команду.", "Пеките или покупайте — все деньги пойдут на зимнюю одежду для детей из детских домов-партнёров."], "cld": ["Кейс-чемпионаты, питчи стартапов и встречи с местными фаундерами. Собираемся по четвергам.", "Парламентские дебаты и конференции Модели ООН в Ташкенте и за рубежом. Новичкам рады.", "Товарищеские игры 5×5 каждую неделю и межвузовская лига весной.", "Игры на площадке, турниры 3×3 и тренировки два раза в неделю.", "Снимаем события кампуса, ведём студенческий Instagram и вместе монтируем короткие фильмы.", "Джем-сейшены, вечера открытого микрофона и концерт в конце семестра.", "Благотворительные сборы, визиты в детские дома и волонтёрские проекты по Ташкенту.", "Сбор вторсырья, посадка деревьев и чуть более зелёный кампус."], "alumni_net": "Сеть выпускников", "fri": "ПТ", "sat": "СБ", "w_today": "Сегодня", "w_tmrw": "Завтра", "w_fri": "Пятница", "w_sat": "Суббота", "about_t": "О клубе", "upcoming": "Ближайшие события", "no_events": "Пока нет событий", "coordinator": "Координатор клуба", "members_t": "Знакомые участники", "open_group": "Группа в Telegram", "hostby": "Организатор", "going_t": "Кто идёт", "add_cal": "В календарь", "share": "Поделиться", "details": "Подробности", "t_cal": "Добавлено в календарь", "t_share": "Открываем «Поделиться» в Telegram…", "t_going": "Вы идёте! Напомним за 30 минут", "t_notgoing": "Вы больше не идёте", "my_clubs": "Клубы", "my_events": "События", "no_clubs": "Пока ни в одном клубе", "no_evts": "Пока нет событий", "evt": "Событие", "club_t": "Клуб", "nobody": "Пока никого — будьте первым", "side9": "Откройте любой клуб или событие и посмотрите, кто там"});
+Object.assign(L.uz, {"ev": ["Pitch deck bo‘yicha seminar", "Kino kechasi: «Ijtimoiy tarmoq»", "Model BMTga tayyorgarlik", "Bitiruvchilar bilan karyera suhbati", "Juma kungi 5×5 ligasi", "Xayriya pishiriqlar yarmarkasi"], "pl": ["304-xona", "Majlislar zali", "Kutubxona zali", "Majlislar zali", "Sport zali", "Asosiy zal"], "evd": ["Startap g‘oyangiz bilan keling va 10 slaydli tayyor deck bilan keting. Bitiruvchi mentorlar har bir pitchga fikr bildiradi.", "Popkorn, universitetda startap qurish haqidagi klassik film va undan keyin qisqa muhokama.", "Qo‘mitalar qanday ishlashini o‘rganamiz, qisqa nutqni mashq qilamiz va bahorgi konferensiya uchun davlatlarni taqsimlaymiz.", "Bank, NNT va IT sohasidagi Webster bitiruvchilari birinchi ishini qanday topganini aytib beradi. Oxirida savol-javob.", "Besh kishilik jamoalar, 20 daqiqalik o‘yinlar. Yolg‘iz yozilsangiz ham, sizga jamoa topamiz.", "Pishiring yoki sotib oling — barcha mablag‘ hamkor mehribonlik uylaridagi bolalar uchun qishki kiyimlarga sarflanadi."], "cld": ["Keys musobaqalari, startap pitchlari va mahalliy asoschilar bilan uchrashuvlar. Har payshanba yig‘ilamiz.", "Parlament munozaralari, Toshkent va xorijdagi Model BMT konferensiyalari. Yangi boshlovchilarni kutamiz.", "Har hafta do‘stona 5×5 o‘yinlar va bahorda universitetlararo liga.", "Maydonda o‘yinlar, 3×3 turnirlari va haftasiga ikki marta mashg‘ulot.", "Kampus tadbirlarini suratga olamiz, talabalar Instagram sahifasini yuritamiz va birga qisqa filmlar montaj qilamiz.", "Jem-seshnlar, ochiq mikrofon kechalari va semestr yakunidagi konsert.", "Xayriya yig‘inlari, mehribonlik uylariga tashriflar va Toshkent bo‘ylab volontyorlik loyihalari.", "Chiqindilarni qayta ishlash aksiyalari, daraxt ekish va kampusni yanada yashilroq qilish."], "alumni_net": "Bitiruvchilar tarmog‘i", "fri": "JUMA", "sat": "SHAN", "w_today": "Bugun", "w_tmrw": "Ertaga", "w_fri": "Juma", "w_sat": "Shanba", "about_t": "Klub haqida", "upcoming": "Yaqin tadbirlar", "no_events": "Hozircha tadbirlar yo‘q", "coordinator": "Klub koordinatori", "members_t": "Tanish a’zolar", "open_group": "Telegram guruhi", "hostby": "Tashkilotchi", "going_t": "Kimlar boradi", "add_cal": "Kalendarga", "share": "Ulashish", "details": "Batafsil", "t_cal": "Kalendarga qo‘shildi", "t_share": "Telegram’da ulashish ochilmoqda…", "t_going": "Borasiz! 30 daqiqa oldin eslatamiz", "t_notgoing": "Endi bormaysiz", "my_clubs": "Klublar", "my_events": "Tadbirlar", "no_clubs": "Hozircha hech qaysi klubda emas", "no_evts": "Hozircha tadbirlar yo‘q", "evt": "Tadbir", "club_t": "Klub", "nobody": "Hozircha hech kim yo‘q — birinchi bo‘ling", "side9": "Istalgan klub yoki tadbirni ochib, kimlar borligini ko‘ring"});
+L.en.side8 = "Tap Connections on any profile to see who they know";
+Object.assign(L.en, {"help_title": "What can you help with?", "help_sub": "Pick up to 8. Freshmen will see this and know they can ask you.", "help_ph": "Add your own, e.g. Calculus", "selcount8": "{n} of 8 selected", "t_help": "“Can help with” updated", "t_max8": "You can pick up to 8 topics", "help_empty": "Add topics so freshmen know they can ask you.", "canhelp_me": "I can help with", "h_Study": "Study", "h_Career": "Career", "h_Skills": "Skills", "h_Campus": "Campus", "conns_all": "All · {n}", "mutual_tab": "Mutual · {n}", "pending_tab": "Requested · {n}", "search_conn": "Search connections", "mutual": "Mutual", "you_b": "You", "pending": "Requested", "t_accept": "{n} accepted your request", "t_rem": "{n} removed from your connections", "no_conns": "No connections here yet", "mutual_line": "{n} mutual connections", "mutual_one": "1 mutual connection", "conns_of": "Connections"});
+L.ru.side8 = "Нажмите «Контакты» в любом профиле, чтобы увидеть, кого знает человек";
+Object.assign(L.ru, {"help_title": "С чем вы можете помочь?", "help_sub": "Выберите до 8. Первокурсники увидят это и смогут к вам обратиться.", "help_ph": "Свой вариант, например Матанализ", "selcount8": "Выбрано {n} из 8", "t_help": "Раздел «Могу помочь» обновлён", "t_max8": "Можно выбрать до 8 тем", "help_empty": "Добавьте темы, чтобы первокурсники знали, с чем к вам идти.", "canhelp_me": "Могу помочь с", "canhelp_t": "Может помочь с", "h_Study": "Учёба", "h_Career": "Карьера", "h_Skills": "Навыки", "h_Campus": "Кампус", "conns_all": "Все · {n}", "mutual_tab": "Общие · {n}", "pending_tab": "Запросы · {n}", "search_conn": "Поиск по контактам", "mutual": "Общий", "you_b": "Вы", "pending": "Запрос", "t_accept": "{n} принял(а) ваш запрос", "t_rem": "{n} удалён(а) из контактов", "no_conns": "Здесь пока никого нет", "mutual_line": "Общих контактов: {n}", "mutual_one": "1 общий контакт", "conns_of": "Контакты"});
+L.uz.side8 = "Istalgan profilda «Aloqalar»ni bosib, kimni tanishini ko‘ring";
+Object.assign(L.uz, {"help_title": "Nimada yordam bera olasiz?", "help_sub": "8 tagacha tanlang. Birinchi kurslar buni ko‘rib, sizga murojaat qila oladi.", "help_ph": "O‘zingiznikini qo‘shing, masalan: Matematik tahlil", "selcount8": "8 tadan {n} tasi tanlandi", "t_help": "«Yordam bera olaman» bo‘limi yangilandi", "t_max8": "8 tagacha mavzu tanlash mumkin", "help_empty": "Birinchi kurslar sizdan nimani so‘rashi mumkinligini bilishi uchun mavzular qo‘shing.", "canhelp_me": "Yordam bera olaman", "h_Study": "O‘qish", "h_Career": "Karyera", "h_Skills": "Ko‘nikmalar", "h_Campus": "Kampus", "conns_all": "Barchasi · {n}", "mutual_tab": "Umumiy · {n}", "pending_tab": "So‘rovlar · {n}", "search_conn": "Aloqalardan qidirish", "mutual": "Umumiy", "you_b": "Siz", "pending": "So‘rov yuborildi", "t_accept": "{n} so‘rovingizni qabul qildi", "t_rem": "{n} aloqalardan olib tashlandi", "no_conns": "Bu yerda hozircha hech kim yo‘q", "mutual_line": "{n} ta umumiy aloqa", "mutual_one": "1 ta umumiy aloqa", "conns_of": "Aloqalar"});
+Object.assign(L.en, {"side7": "Change your cover and photo — drag and pinch to fit", "cover_btn": "Cover", "ch_photo": "Profile photo", "ch_cover": "Cover image", "upload": "Upload from device", "adjust": "Adjust position & size", "remove": "Remove", "presets": "Or pick a background", "cancel": "Cancel", "crop_avatar": "Move and scale", "crop_cover": "Adjust cover", "hint": "Drag to move · pinch, scroll or use the slider to zoom", "t_photo": "Profile photo updated", "t_cover": "Cover updated", "t_removed": "Removed", "t_bad": "Couldn’t open this image", "p_clouds": "Clouds", "p_sunset": "Sunset", "p_mint": "Mint", "p_night": "Night", "p_campus": "Campus", "p_aurora": "Aurora", "reset": "Reset"});
+Object.assign(L.ru, {"side7": "Смените обложку и фото — двигайте и масштабируйте", "cover_btn": "Обложка", "ch_photo": "Фото профиля", "ch_cover": "Обложка профиля", "upload": "Загрузить с устройства", "adjust": "Настроить положение и размер", "remove": "Удалить", "presets": "Или выберите фон", "cancel": "Отмена", "crop_avatar": "Переместите и масштабируйте", "crop_cover": "Настройте обложку", "hint": "Перетащите, чтобы сдвинуть · щипок, колесо или ползунок — масштаб", "t_photo": "Фото профиля обновлено", "t_cover": "Обложка обновлена", "t_removed": "Удалено", "t_bad": "Не удалось открыть изображение", "p_clouds": "Облака", "p_sunset": "Закат", "p_mint": "Мята", "p_night": "Ночь", "p_campus": "Кампус", "p_aurora": "Сияние", "reset": "Сброс"});
+Object.assign(L.uz, {"side7": "Muqova va rasmni almashtiring — suring va kattalashtiring", "cover_btn": "Muqova", "ch_photo": "Profil rasmi", "ch_cover": "Profil muqovasi", "upload": "Qurilmadan yuklash", "adjust": "Joylashuv va o‘lchamni sozlash", "remove": "O‘chirish", "presets": "Yoki fon tanlang", "cancel": "Bekor qilish", "crop_avatar": "Suring va kattalashtiring", "crop_cover": "Muqovani sozlang", "hint": "Surish uchun torting · kattalashtirish uchun ikki barmoq, g‘ildirak yoki slayder", "t_photo": "Profil rasmi yangilandi", "t_cover": "Muqova yangilandi", "t_removed": "O‘chirildi", "t_bad": "Rasmni ochib bo‘lmadi", "p_clouds": "Bulutlar", "p_sunset": "Shafaq", "p_mint": "Yalpiz", "p_night": "Tun", "p_campus": "Kampus", "p_aurora": "Qutb nuri", "reset": "Qaytarish"});
+const MJ = {
+ ru: {"Biology":"Биология","Business Administration":"Бизнес-администрирование","Chemistry":"Химия","Computer Science":"Компьютерные науки","Economics":"Экономика","Education Studies":"Педагогика","International Law":"Международное право","International Relations":"Международные отношения","Management Information Systems":"Управленческие информационные системы","Media Studies":"Медиа","Nursing":"Сестринское дело","Psychology":"Психология"},
+ uz: {"Biology":"Biologiya","Business Administration":"Biznes boshqaruvi","Chemistry":"Kimyo","Computer Science":"Kompyuter fanlari","Economics":"Iqtisodiyot","Education Studies":"Pedagogika","International Law":"Xalqaro huquq","International Relations":"Xalqaro munosabatlar","Management Information Systems":"Boshqaruv axborot tizimlari","Media Studies":"Media","Nursing":"Hamshiralik ishi","Psychology":"Psixologiya"}};
+const MJS = {
+ en: {"Business Administration":"Business Admin","International Relations":"Int’l Relations","Management Information Systems":"MIS","International Law":"Int’l Law","Education Studies":"Education","Computer Science":"Comp Science"},
+ ru: {"Business Administration":"Бизнес","International Relations":"Межд. отношения","Management Information Systems":"УИС","International Law":"Межд. право","Computer Science":"Комп. науки"},
+ uz: {"Business Administration":"Biznes","International Relations":"Xalqaro munosabatlar","Management Information Systems":"BAT","International Law":"Xalqaro huquq","Computer Science":"Kompyuter fanlari"}};
+const INT = {
+ ru: {Football:"Футбол",Basketball:"Баскетбол",Gym:"Спортзал",Chess:"Шахматы",Yoga:"Йога",Photography:"Фотография",Design:"Дизайн",Branding:"Брендинг",Music:"Музыка",Film:"Кино",Startups:"Стартапы",Marketing:"Маркетинг",Finance:"Финансы",Consulting:"Консалтинг",Coding:"Программирование",AI:"ИИ","Model UN":"Модель ООН",Debate:"Дебаты",Volunteering:"Волонтёрство",Travel:"Путешествия",Languages:"Языки",Gaming:"Игры",Reading:"Чтение",History:"История"},
+ uz: {Football:"Futbol",Basketball:"Basketbol",Gym:"Sport zal",Chess:"Shaxmat",Yoga:"Yoga",Photography:"Fotografiya",Design:"Dizayn",Branding:"Brending",Music:"Musiqa",Film:"Kino",Startups:"Startaplar",Marketing:"Marketing",Finance:"Moliya",Consulting:"Konsalting",Coding:"Dasturlash",AI:"Sun’iy intellekt","Model UN":"Model BMT",Debate:"Munozara",Volunteering:"Volontyorlik",Travel:"Sayohat",Languages:"Tillar",Gaming:"O‘yinlar",Reading:"Kitob o‘qish",History:"Tarix"}};
+const HELP = {
+ ru: {"Accounting":"Бухучёт","Course picks":"Выбор курсов","Internships":"Стажировки","CV reviews":"Разбор резюме","Study groups":"Учебные группы","Policy essays":"Эссе по политике","Grad school":"Магистратура","Model UN":"Модель ООН","IR essays":"Эссе по МО","Video editing":"Видеомонтаж","Podcasts":"Подкасты","Statistics":"Статистика","Econ basics":"Основы экономики","Grad school apps":"Поступление в магистратуру","Interviews":"Собеседования","Debate prep":"Подготовка к дебатам","Anatomy notes":"Конспекты по анатомии","Tech interviews":"Тех-собеседования","Pitch decks":"Питч-деки","Marketing":"Маркетинг","English tutoring":"Английский","Branding":"Брендинг","Content":"Контент","Graphic design":"Графический дизайн","Lab reports":"Лабораторные отчёты","Lesson plans":"Планы уроков"},
+ uz: {"Accounting":"Buxgalteriya","Course picks":"Kurs tanlash","Internships":"Amaliyotlar","CV reviews":"Rezyume tahlili","Study groups":"O‘quv guruhlari","Policy essays":"Siyosat bo‘yicha esse","Grad school":"Magistratura","Model UN":"Model BMT","IR essays":"XM bo‘yicha esse","Video editing":"Video montaj","Podcasts":"Podkastlar","Statistics":"Statistika","Econ basics":"Iqtisodiyot asoslari","Grad school apps":"Magistraturaga topshirish","Interviews":"Suhbatlar","Debate prep":"Munozaraga tayyorgarlik","Anatomy notes":"Anatomiya konspektlari","Tech interviews":"Texnik suhbatlar","Pitch decks":"Pitch decklar","Marketing":"Marketing","English tutoring":"Ingliz tili","Branding":"Brending","Content":"Kontent","Graphic design":"Grafik dizayn","Lab reports":"Laboratoriya hisobotlari","Lesson plans":"Dars rejalari"}};
+
+const TG = (() => { try { if (window.parent !== window && window.parent.Telegram && window.parent.Telegram.WebApp) return window.parent.Telegram.WebApp; } catch (e) {} return (window.Telegram && window.Telegram.WebApp) || null; })();
+const IN_TG = !!(TG && TG.initData);
+if (IN_TG) document.body.classList.add("in-tg");
+const haptic = (k = "light") => { try { if (!IN_TG) return; if (k === "ok") TG.HapticFeedback.notificationOccurred("success"); else if (k === "tick") TG.HapticFeedback.selectionChanged(); else TG.HapticFeedback.impactOccurred(k); } catch (e) {} };
+const S = { going: new Set([3]), help: ["Branding","Content","Graphic design","Figma"], ctab: 0, cq: "", lang: "en", theme: "system", interests: ["Football","Branding","Startups","Travel"], sq: "", sf: "All", name: "Asadullah", year: "Junior", major: "Business Administration", mode: "minor", second: "International Relations", tab: "home", net: 0, netTab: 0, openNet: null, follow: [], filter: "All", clubCat: "All", rsvp: false, pick: null, pi: 0, post: null };
+try { S.lang = localStorage.getItem("wc-lang") || "en"; S.theme = localStorage.getItem("wc-theme") || "system"; S.avatar = localStorage.getItem("wc-avatar"); const li = JSON.parse(localStorage.getItem("wc-int") || "null"), lh = JSON.parse(localStorage.getItem("wc-help") || "null"); if (Array.isArray(li)) S.interests = li; if (Array.isArray(lh)) S.help = lh; S.cover = localStorage.getItem("wc-cover"); } catch (e) {}
+function storeMedia() { for (const [k, v] of [["wc-avatar", S.avatar], ["wc-cover", S.cover]]) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } }
+if (IN_TG) { const u = (TG.initDataUnsafe || {}).user; if (u) { S.name = (u.first_name || S.name).slice(0, 24); S.tgUser = u; if (!S.avatar && u.photo_url) S.avatar = u.photo_url; let stored = null; try { stored = localStorage.getItem("wc-lang"); } catch (e) {} if (!stored) { const lc = (u.language_code || "").slice(0, 2); S.lang = lc === "ru" ? "ru" : lc === "uz" ? "uz" : "en"; } } }
+if (!L[S.lang]) S.lang = "en";
+const t = (k, v = {}) => { const s = L[S.lang][k] ?? L.en[k] ?? k; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "") : s; };
+const mj = m => (MJ[S.lang] || {})[m] || m;
+const sh = m => (MJS[S.lang] || {})[m] || mj(m);
+const iname = x => (INT[S.lang] || {})[x] || x;
+const hname = h => (HELP[S.lang] || {})[h] || h;
+const yr = p => p.y === "Alumni" ? `${t("y_Alumni")} ’${p.g}` : t("y_" + p.y);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+Object.assign(HELP.ru, {"Exam prep": "Подготовка к экзаменам", "Essay writing": "Написание эссе", "LinkedIn profile": "Профиль LinkedIn", "Public speaking": "Публичные выступления", "Campus tour": "Экскурсия по кампусу", "Clubs": "Клубы", "Coding": "Программирование", "Figma": "Figma", "Excel": "Excel", "SQL": "SQL"}); Object.assign(HELP.uz, {"Exam prep": "Imtihonga tayyorgarlik", "Essay writing": "Esse yozish", "LinkedIn profile": "LinkedIn profili", "Public speaking": "Notiqlik", "Campus tour": "Kampus bo‘ylab sayohat", "Clubs": "Klublar", "Coding": "Dasturlash", "Figma": "Figma", "Excel": "Excel", "SQL": "SQL"});
+/* ---------- data ---------- */
+const MAJORS = [["Biology","dna"],["Business Administration","briefcase"],["Chemistry","flask"],["Computer Science","code"],["Economics","chart-line-up"],["Education Studies","chalkboard-teacher"],["International Law","scales"],["International Relations","globe-hemisphere-west"],["Management Information Systems","database"],["Media Studies","camera"],["Nursing","first-aid"],["Psychology","brain"]];
+const iconOf = m => (MAJORS.find(x => x[0] === m) || [0, "graduation-cap"])[1];
+const GR = [["#C7D7FF","#E8D9FF"],["#CDEFE0","#BFE3FF"],["#FFE1C7","#FFD0E1"],["#E0D7FF","#C9F0EF"],["#FFF0B8","#FFD6C2"],["#D3E8FF","#D8F5E8"]];
+const av = (name, s, cls = "") => { if (S.avatar && name === S.name) return `<span class="av ${cls}" style="width:${s}px;height:${s}px;background:url(${S.avatar}) center/cover"></span>`; const g = GR[hash(name) % GR.length]; const ini = name.split(" ").map(w => w[0]).join("").slice(0, 2); return `<span class="av ${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .36)}px;background:linear-gradient(135deg,${g[0]},${g[1]})">${esc(ini)}</span>`; };
+const DIR = [
+  {n:"Jasur T.",y:"Senior",major:"Business Administration",sec:"Economics",mode:"minor",interests:["Football","Startups","Finance","Chess"],help:"Accounting, Course picks"},
+  {n:"Madina K.",y:"Alumni",g:"24",job:"job1",major:"Business Administration",sec:"Media Studies",mode:"minor",interests:["Marketing","Photography","Travel","Branding"],help:"Internships, CV reviews"},
+  {n:"Bekzod R.",y:"Junior",major:"Management Information Systems",sec:"Business Administration",mode:"major",interests:["Coding","AI","Gaming","Football"],help:"Excel, SQL"},
+  {n:"Shahnoza A.",y:"Sophomore",major:"Business Administration",sec:"Psychology",mode:"minor",interests:["Reading","Volunteering","Design"],help:"Study groups"},
+  {n:"Timur S.",y:"Alumni",g:"23",job:"job2",major:"International Relations",sec:"International Law",mode:"minor",interests:["Model UN","Debate","Travel","Languages"],help:"Policy essays, Grad school"},
+  {n:"Dilnoza M.",y:"Senior",major:"International Relations",sec:"Business Administration",mode:"minor",interests:["Model UN","Photography","Languages"],help:"Model UN, IR essays"},
+  {n:"Aziz N.",y:"Freshman",major:"Computer Science",sec:"Business Administration",mode:"minor",interests:["Coding","Basketball","AI"],help:"New here"},
+  {n:"Kamila Y.",y:"Junior",major:"Media Studies",sec:"International Relations",mode:"minor",interests:["Film","Photography","Music"],help:"Video editing, Podcasts"},
+  {n:"Sardor B.",y:"Senior",major:"Economics",sec:"International Relations",mode:"minor",interests:["Finance","Chess","Football"],help:"Statistics, Econ basics"},
+  {n:"Nilufar H.",y:"Alumni",g:"22",job:"job3",major:"Psychology",sec:"Business Administration",mode:"minor",interests:["Reading","Yoga","Volunteering"],help:"Grad school apps, Interviews"},
+  {n:"Otabek J.",y:"Sophomore",major:"International Law",sec:"International Relations",mode:"minor",interests:["Debate","Gym","History"],help:"Debate prep"},
+  {n:"Malika S.",y:"Junior",major:"Nursing",sec:"Psychology",mode:"minor",interests:["Volunteering","Gym","Music"],help:"Anatomy notes"},
+  {n:"Rustam E.",y:"Alumni",g:"21",job:"job4",major:"Computer Science",sec:"Management Information Systems",mode:"major",interests:["AI","Startups","Coding"],help:"Tech interviews, Internships"},
+  {n:"Zarina T.",y:"Freshman",major:"Biology",sec:"Chemistry",mode:"minor",interests:["Reading","Photography","Travel"],help:"New here"},
+  {n:"Doniyor K.",y:"Senior",major:"Business Administration",sec:"International Relations",mode:"minor",interests:["Startups","Football","Marketing"],help:"Pitch decks, Marketing"},
+  {n:"Laylo M.",y:"Sophomore",major:"Education Studies",sec:"Psychology",mode:"minor",interests:["Languages","Music","Volunteering"],help:"English tutoring"}];
+const ICONS = {Football:"soccer-ball",Basketball:"basketball",Gym:"barbell",Chess:"horse",Yoga:"flower-lotus",Photography:"camera",Design:"palette",Branding:"pen-nib",Music:"music-notes",Film:"film-slate",Startups:"rocket-launch",Marketing:"megaphone",Finance:"chart-line-up",Consulting:"briefcase",Coding:"code",AI:"sparkle","Model UN":"globe-hemisphere-west",Debate:"microphone-stage",Volunteering:"hand-heart",Travel:"airplane-tilt",Languages:"translate",Gaming:"game-controller",Reading:"book-open",History:"scroll"};
+const IGROUPS = [["g_Sports",["Football","Basketball","Gym","Chess","Yoga"]],["g_Creative",["Photography","Design","Branding","Music","Film"]],["g_Career",["Startups","Marketing","Finance","Consulting","Coding","AI"]],["g_Campus",["Model UN","Debate","Volunteering","Travel","Languages","Gaming","Reading","History"]]];
+const ALLI = IGROUPS.flatMap(g => g[1]);
+/* make sure every major's network has people in it */
+{ const pool = ["Akmal R.","Feruza N.","Javohir S.","Sevara K.","Islom T.","Gulnora B.","Ulugbek M.","Mohira D.","Bobur A.","Nodira Z.","Sanjar Q.","Yulduz F.","Anvar O.","Diyora P.","Kamron E.","Shaxzoda U.","Elyor H.","Munisa V.","Asilbek G.","Charos L.","Behruz I.","Oydin X.","Farrux C.","Rayhona S."];
+  const HB = {"Biology":"Lab reports","Chemistry":"Lab reports","Nursing":"Anatomy notes","Education Studies":"Lesson plans","Economics":"Statistics","Psychology":"Study groups","Media Studies":"Video editing","International Law":"Debate prep","Computer Science":"Tech interviews","Management Information Systems":"SQL","Business Administration":"Pitch decks","International Relations":"Model UN"};
+  const YS = ["Freshman","Sophomore","Junior","Senior"]; let k = 0;
+  for (const [m] of MAJORS) { let have = DIR.filter(p => p.major === m || p.sec === m).length;
+    while (have < 4 && k < pool.length) { const n = pool[k++], h = hash(n + m); const others = MAJORS.map(x => x[0]).filter(x => x !== m);
+      DIR.push({ n, y: YS[h % 4], major: m, sec: others[h % others.length], mode: "minor", interests: [0, 1, 2].map(i => ALLI[(h >>> (i * 4)) % ALLI.length]).filter((x, i, a) => a.indexOf(x) === i), help: HB[m] + ", Study groups" }); have++; } } }
+const CUSTOM = [];
+const HGROUPS = [["h_Study",["Course picks","Study groups","Exam prep","Essay writing","Statistics","Excel"]],["h_Career",["Internships","CV reviews","Interviews","Pitch decks","LinkedIn profile"]],["h_Skills",["Branding","Content","Graphic design","Figma","Video editing","Coding","Public speaking"]],["h_Campus",["Campus tour","Clubs","Model UN","English tutoring"]]];
+const HICONS = {"Course picks":"list-checks","Study groups":"users-three","Exam prep":"exam","Essay writing":"note-pencil","Statistics":"chart-bar","Excel":"table","Internships":"briefcase","CV reviews":"file-text","Interviews":"chats-circle","Pitch decks":"presentation-chart","LinkedIn profile":"linkedin-logo","Branding":"pen-nib","Content":"pencil-line","Graphic design":"palette","Figma":"figma-logo","Video editing":"film-strip","Coding":"code","Public speaking":"microphone-stage","Campus tour":"map-trifold","Clubs":"flag","Model UN":"globe-hemisphere-west","English tutoring":"translate"};
+const HCUSTOM = [];
+const helpList = p => Array.isArray(p.help) ? p.help : p.help.split(", ");
+const MYC = new Set(DIR.filter(q => hash("me|" + q.n) % 3 === 0).map(q => q.n)), PEND = new Set();
+const linked = (a, b) => hash([a, b].sort().join("|")) % 3 === 0;
+const connsOf = p => p.me ? DIR.filter(q => MYC.has(q.n)) : DIR.filter(q => q.n !== p.n && linked(p.n, q.n));
+const connCount = p => p.me ? MYC.size : connsOf(p).length + (MYC.has(p.n) ? 1 : 0);
+const mutualOf = p => connsOf(p).filter(q => MYC.has(q.n));
+const cstate = n => MYC.has(n) ? "conn" : PEND.has(n) ? "pend" : "none";
+function connInner(kind, n) { const st = cstate(n);
+  if (kind === "pill") return st === "conn" ? `${t("connected")} <i class="ph ph-check"></i>` : st === "pend" ? `${t("pending")} <i class="ph ph-clock"></i>` : `${t("connect")} <i class="ph ph-plus"></i>`;
+  return `<i class="ph ph-${st === "conn" ? "check" : st === "pend" ? "clock" : "user-plus"}"></i>`; }
+const connCls = n => ({ conn: "on", pend: "pend", none: "" })[cstate(n)];
+const connBtn = (kind, n) => `<button class="${kind === "pill" ? "connect" : "add"} ${connCls(n)}" data-a="cn" data-kind="${kind}" data-n="${esc(n)}" aria-label="${t("connect")}">${connInner(kind, n)}</button>`;
+function syncConn(n) { document.querySelectorAll('[data-a="cn"]').forEach(b => { if (b.dataset.n !== n) return; b.className = (b.dataset.kind === "pill" ? "connect " : "add ") + connCls(n); b.innerHTML = connInner(b.dataset.kind, n); }); }
+function toggleConn(n) {
+  const st = cstate(n);
+  if (st === "conn") { MYC.delete(n); toast(t("t_rem", { n })); }
+  else if (st === "pend") { PEND.delete(n); toast(t("t_conn0", { n })); }
+  else { PEND.add(n); toast(t("t_conn", { n })); setTimeout(() => { if (!PEND.has(n)) return; PEND.delete(n); MYC.add(n); syncConn(n); toast(t("t_accept", { n })); }, 2600); }
+  syncConn(n);
+}
+const COLS = ["#8B5CF6","#7C6CF4","#6C7DF0","#5A8BEA","#4A98E0","#3BA4D2","#30B0BE","#2CB9A4","#2DC08A","#3CC46F","#5FC756","#8DC744","#B7C33A","#DDBB33"];
+const POSTS = [{ seed: true, type: 0, need: 3, icon: "soccer-ball", by: "Jasur", going: ["Jasur T.","Madina K.","Bekzod R.","Timur S."], extra: 3, in: false }];
+const EVENTS = [["today","16:00","presentation-chart",0],["today","19:00","film-slate",4],["tmrw","14:00","globe-hemisphere-west",1],["tmrw","17:30","graduation-cap",-1],["fri","17:00","soccer-ball",2],["sat","11:00","cookie",6]];
+const CATG = { Academic: "linear-gradient(135deg,#2B55E0 0%,#8C7BFF 100%)", Sports: "linear-gradient(135deg,#178A4C 0%,#6FD08C 100%)", Arts: "linear-gradient(135deg,#FF7EA8 0%,#8C7BFF 100%)", Volunteering: "linear-gradient(135deg,#16A36A 0%,#7FD6B0 55%,#D8F5E8 100%)", alumni: "linear-gradient(135deg,#0A2A5E 0%,#2B55E0 100%)" };
+const evHost = i => EVENTS[i][3] >= 0 ? t("cl")[EVENTS[i][3]] : t("alumni_net");
+const evMeta = i => `${evHost(i)} · ${t("pl")[i]}`;
+const evGrad = i => EVENTS[i][3] >= 0 ? CATG[CLUBS[EVENTS[i][3]][1]] : CATG.alumni;
+const evPeople = i => DIR.filter(q => hash(q.n + "#e" + i) % 4 === 0);
+const evCount = i => evPeople(i).length + 6 + i * 3 + (S.going.has(i) ? 1 : 0);
+const clubPeople = ci => DIR.filter(q => hash(q.n + "#c" + ci) % 4 === 0);
+const clubsOf = p => p.me ? CLUBS.map((c, i) => i).filter(i => CLUBS[i][3]) : CLUBS.map((c, i) => i).filter(i => clubPeople(i).includes(p));
+const eventsOf = p => p.me ? EVENTS.map((e, i) => i).filter(i => S.going.has(i)) : EVENTS.map((e, i) => i).filter(i => evPeople(i).includes(p));
+const CLUBS = [["briefcase","Academic",218,true],["globe","Academic",164,false],["soccer-ball","Sports",96,false],["basketball","Sports",58,false],["camera","Arts",121,false],["music-notes","Arts",73,false],["hand-heart","Volunteering",141,false],["plant","Volunteering",47,false]];
+const TYPES = ["soccer-ball","ticket","chalkboard-teacher","books"];
+const netSize = m => 120 + hash(m) % 220;
+const PRESET = { sunset: "linear-gradient(160deg,#FFC39A 0%,#FF8FB1 45%,#8C7BFF 100%)", mint: "linear-gradient(135deg,#D8F5E8 0%,#A9DDF7 100%)", night: "radial-gradient(2px 2px at 18% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 68%,#fff,transparent),radial-gradient(2px 2px at 86% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),linear-gradient(160deg,#0B1530 0%,#1D3478 100%)", campus: "linear-gradient(135deg,#0A2A5E 0%,#2B55E0 60%,#22C55E 100%)", aurora: "linear-gradient(135deg,#1E1B4B 0%,#2B55E0 40%,#22C55E 75%,#D8F5E8 100%)" };
+function coverAttr(p) {
+  const v = p.me ? S.cover : (hash(p.n) % 3 === 0 ? null : "preset:" + Object.keys(PRESET)[hash(p.n + "c") % 5]);
+  if (!v) return 'class="cover"';
+  if (v.startsWith("preset:")) return `class="cover custom" style="background:${PRESET[v.slice(7)]}"`;
+  return `class="cover custom" style="background:url(${v}) center/cover"`;
+}
+
+/* ---------- shell ---------- */
+const P = document.getElementById("phone");
+const sb = `<div class="sb"><span>9:41</span><span><i class="ph ph-cell-signal-full"></i><i class="ph ph-wifi-high"></i><i class="ph ph-battery-full"></i></span></div>`;
+const tg = `<div class="tg"><button class="x" data-a="close" data-i="close"></button><div class="t">WeConnect<small data-i="mini"></small></div><button class="m" data-a="more" aria-label="Settings"><i class="ph ph-dots-three"></i></button></div>`;
+P.innerHTML = `
+<section class="scr on" id="welcome">${sb}
+  <div class="wbar"><button class="round" data-a="themeflip" aria-label="Theme" id="thBtn"><i class="ph ph-moon"></i></button><div class="lang3" id="wl"></div></div>
+  <div class="logo"><img src="${LOGO}" alt="">WeConnect</div>
+  <div class="arc">${["Kamila Y.","Jasur T.","Madina K.","Bekzod R.","Shahnoza A.","Timur S."].map((n, i) => { const g = GR[hash(n) % GR.length]; return `<span class="pill" style="left:${-30 + i * 82}px;top:${[74, 34, 96, 42, 88, 30][i]}px;animation-delay:${i * -.8}s;background:linear-gradient(160deg,${g[0]},${g[1]})">${n.split(" ").map(w => w[0]).join("")}</span>`; }).join("")}
+    <span class="tag" style="left:20px;top:240px"><i class="ph ph-briefcase"></i><span id="tagA"></span></span>
+    <span class="tag" style="left:200px;top:272px"><i class="ph ph-globe-hemisphere-west"></i><span id="tagB"></span></span></div>
+  <div class="sheet"><div><h2 data-i="w_title"></h2><p data-i="w_sub"></p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="chip"><i class="ph ph-student"></i><span data-i="students"></span></span><span class="chip"><i class="ph ph-graduation-cap"></i><span data-i="alumni"></span></span><span class="chip"><i class="ph ph-flag"></i><span data-i="clubs"></span></span></div>
+    <button class="btn" data-a="start"><i class="ph ph-paper-plane-tilt"></i><span data-i="w_btn"></span></button>
+    <small class="muted" style="font-size:12px" data-i="w_foot"></small></div>
+</section>
+<section class="scr" id="setup">${sb}${tg}<div class="pad" id="setupBody"></div></section>
+<section class="scr" id="main">${sb}${tg}<div class="view" id="view">
+  <div class="panel" id="p-home"></div><div class="panel" id="p-net"></div><div class="panel" id="p-clubs"></div><div class="panel" id="p-me"></div></div>
+  <nav class="tabbar" id="tabbar"><span class="ind" id="ind"></span>
+    <button class="tab" data-tab="home"><i class="ph ph-house"></i><span class="lb" data-i="tab_home"></span></button>
+    <button class="tab" data-tab="net"><i class="ph ph-users-three"></i><span class="lb" data-i="tab_net"></span></button>
+    <button class="fab" data-a="create" aria-label="New post"><i class="ph ph-plus"></i></button>
+    <button class="tab" data-tab="clubs"><i class="ph ph-flag"></i><span class="lb" data-i="tab_clubs"></span></button>
+    <button class="tab" data-tab="me"><i class="ph ph-user-circle"></i><span class="lb" data-i="tab_me"></span></button></nav>
+</section>
+<section class="scr" id="create">${sb}${tg}<div class="pad" id="createBody"></div></section>
+<section class="scr" id="search">${sb}${tg}<div class="pad" id="searchBody"></div></section>
+<section class="scr" id="person">${sb}${tg}<div class="pad" id="personBody"></div></section>
+<section class="scr" id="conns">${sb}${tg}<div class="pad" id="connsBody"></div></section>
+<section class="scr" id="club">${sb}${tg}<div class="pad" id="clubBody"></div></section>
+<section class="scr" id="event">${sb}${tg}<div class="pad" id="eventBody"></div></section>
+<section class="scr" id="plist">${sb}${tg}<div class="pad" id="plistBody"></div></section>
+<div class="done" id="done"><div><i class="ph ph-check"></i></div><b data-i="posted"></b></div>
+<div class="picker" id="picker"><div class="bk" data-a="pclose"></div><div class="pn"><div class="grab"></div><h3 id="pTitle"></h3><div class="list" id="pList"></div></div></div>
+<div class="picker ipanel" id="ipick"><div class="bk" data-a="iclose"></div><div class="pn"><div class="grab"></div><h3 id="iTitle"></h3><div class="muted" style="font-size:13px;margin:-4px 0 12px" id="iSub"></div><div class="list" id="iList"></div><div class="ft2"><span id="iCount"></span><button class="btn" data-a="isave" data-i="save"></button></div></div></div>
+<div class="picker" id="sett"><div class="bk" data-a="sclose"></div><div class="pn"><div class="grab"></div><div id="settBody"></div></div></div>
+<div class="picker" id="msheet"><div class="bk" data-a="mclose"></div><div class="pn"><div class="grab"></div><div id="mBody"></div></div></div>
+<div class="crop" id="crop"><div class="ctop"><button class="cc" data-a="ccancel" data-i="cancel"></button><b id="cTitle"></b><button class="cs" data-a="csave" data-i="save"></button></div>
+  <div class="cstage" id="cstage"><img id="cimg" alt="" draggable="false"><div class="cmask" id="cmask"></div></div>
+  <div class="cbot"><button data-a="zout" aria-label="Zoom out"><i class="ph ph-magnifying-glass-minus"></i></button><input type="range" id="czoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><button data-a="zin" aria-label="Zoom in"><i class="ph ph-magnifying-glass-plus"></i></button></div>
+  <div class="chint" data-i="hint"></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast"><i class="ph-fill ph-check-circle"></i><span></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".4" stop-color="#2B55E0"/><stop offset=".7" stop-color="#22C55E"/><stop offset="1" stop-color="#EAB308"/></linearGradient></defs></svg>`;
+const $ = id => document.getElementById(id);
+
+let tt;
+function toast(msg) { haptic("light"); const el = $("toast"); el.querySelector("span").textContent = msg; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2300); }
+let cur = "welcome"; const hist = [];
+function go(id) { if (id === cur) return; const a = $(cur), b = $(id); hist.push(cur); if (id !== "create") a.classList.add("past"); a.classList.remove("on"); b.classList.remove("past"); b.classList.add("on"); if (cur === "create") a.classList.remove("past"); cur = id; syncBack(); }
+function syncBack() { if (!IN_TG) return; try { (cur !== "main" && cur !== "welcome") ? TG.BackButton.show() : TG.BackButton.hide(); } catch (e) {} }
+const STK = { person: [], conns: [], club: [], event: [], plist: [] };
+const top = id => STK[id][STK[id].length - 1];
+const RND = { person: i => renderPerson(i), conns: () => { S.cq = ""; renderConns(); }, club: i => renderClub(i), event: i => renderEvent(i), plist: x => renderPList(x) };
+function openScr(id, arg) { STK[id].push(arg); RND[id](arg); $(id).querySelector(".pad").scrollTop = 0; go(id); }
+function back() {
+  if (STK[cur]) STK[cur].pop();
+  const prev = hist.pop() || "main", a = $(cur), b = $(prev); a.classList.remove("on", "past"); b.classList.remove("past"); b.classList.add("on"); cur = prev;
+  if (prev === "main") renderTab(); if (STK[prev] && STK[prev].length) RND[prev](top(prev)); if (prev === "search") renderResults();
+  syncBack();
+}
+
+/* ---------- theme + language ---------- */
+const mq = matchMedia("(prefers-color-scheme: dark)");
+function effTheme() { if (S.theme !== "system") return S.theme; if (IN_TG && TG.colorScheme) return TG.colorScheme; const r = document.documentElement.dataset.theme; return r === "dark" || r === "light" ? r : (mq.matches ? "dark" : "light"); }
+function applyTheme() { const th = effTheme(); P.dataset.theme = th; if (IN_TG) { const c = th === "dark" ? "#0B1020" : "#F2F5FB"; try { TG.setHeaderColor(c); TG.setBackgroundColor(c); TG.setBottomBarColor && TG.setBottomBarColor(c); } catch (e) {} } $("thBtn").innerHTML = `<i class="ph ph-${th === "dark" ? "sun" : "moon"}"></i>`; try { localStorage.setItem("wc-theme", S.theme); } catch (e) {} }
+mq.addEventListener && mq.addEventListener("change", applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+function applyLang() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  $("wl").innerHTML = ["uz","ru","en"].map(l => `<button class="${l === S.lang ? "on" : ""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("");
+  $("tagA").textContent = sh("Business Administration"); $("tagB").textContent = sh("International Relations");
+  try { localStorage.setItem("wc-lang", S.lang); } catch (e) {}
+  if ($("setupBody").innerHTML) renderSetup();
+  if (cur === "main") renderTab();
+  if (cur === "search") renderSearch();
+  if (STK[cur] && STK[cur].length) RND[cur](top(cur));
+  if ($("ipick").classList.contains("on")) { $("iTitle").textContent = t(ED[EM].title); $("iSub").textContent = t(ED[EM].sub); renderIList(); }
+  if (cur === "create") renderCreate(true);
+  if ($("sett").classList.contains("on")) renderSettings();
+  if ($("msheet").classList.contains("on")) renderMedia();
+  if ($("crop").classList.contains("on")) $("cTitle").textContent = t(CR.kind === "avatar" ? "crop_avatar" : "crop_cover");
+  setTimeout(moveInd, 30);
+}
+
+/* ---------- setup ---------- */
+function renderSetup() {
+  const sec = S.mode === "minor" ? t("minor") : t("second");
+  $("setupBody").innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><span class="muted" style="font-size:13px;font-weight:600">${t("step")}</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div><h1 class="tt">${t("s_title")}</h1><div class="muted" style="margin-top:4px">${t("s_sub")}</div></div>
+  <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;gap:14px;align-items:flex-end"><button class="avwrap" data-a="media" data-k="avatar" aria-label="${t("ch_photo")}">${av(S.name || "?", 62)}<span class="camb"><i class="ph-fill ph-camera"></i></span></button><div style="flex:1"><div class="lbl">${t("name_lbl")}</div><label class="field"><input id="nm" value="${esc(S.name)}" maxlength="24" autocomplete="off"></label></div></div>
+    <div><div class="lbl">${t("iam")}</div><div class="wrap">${["Freshman","Sophomore","Junior","Senior","Graduate","Alumni"].map(y => `<button class="chip ${y === S.year ? "on" : ""}" data-year="${y}">${t("y_" + y)}</button>`).join("")}</div></div>
+    <div><div class="lbl">${t("major")}</div><button class="field" data-a="pick" data-k="major"><span class="ico"><i class="ph ph-${iconOf(S.major)}"></i></span><span>${mj(S.major)}</span><i class="ph ph-caret-down muted"></i></button></div>
+    <div class="seg ${S.mode === "minor" ? "r" : ""}"><span class="knob"></span><button class="${S.mode === "major" ? "on" : ""}" data-mode="major">${t("seg_sec")}</button><button class="${S.mode === "minor" ? "on" : ""}" data-mode="minor">${t("seg_min")}</button></div>
+    <div><div class="lbl">${sec}</div><button class="field" data-a="pick" data-k="second"><span class="ico"><i class="ph ph-${iconOf(S.second)}"></i></span><span>${mj(S.second)}</span><i class="ph ph-caret-down muted"></i></button></div>
+  </div>
+  <div class="note"><i class="ph ph-sparkle"></i><span>${t("s_note", { a: sh(S.major), b: sh(S.second) })}</span></div>
+  <button class="btn" data-a="finish">${t("cont")} <i class="ph ph-arrow-right"></i></button>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const b = $("bar"); if (b) b.style.width = "66%"; }));
+}
+function openPicker(k) {
+  S.pick = k; $("pTitle").textContent = k === "major" ? t("ch_major") : (S.mode === "minor" ? t("ch_minor") : t("ch_second"));
+  $("pList").innerHTML = MAJORS.filter(m => k === "major" || m[0] !== S.major).map(m => `<button class="opt" data-opt="${m[0]}"><span class="ico"><i class="ph ph-${m[1]}"></i></span><span>${mj(m[0])}</span>${m[0] === S[k] ? `<i class="ph-fill ph-check-circle"></i>` : ""}</button>`).join("");
+  $("picker").classList.add("on");
+}
+
+/* ---------- home ---------- */
+const myNets = () => [S.major, S.second, ...S.follow.filter(m => m !== S.major && m !== S.second)];
+const relOf = m => m === S.major ? t("maj_s") : m === S.second ? (S.mode === "minor" ? t("min_s") : t("sec_s")) : S.follow.includes(m) ? t("fol_s") : "";
+function renderHome() {
+  $("p-home").innerHTML = `
+  <div class="hello">${av(S.name, 44)}<div><small>${t("hello")}</small><b>${esc(S.name)} 👋</b></div><button class="round" data-a="bell" aria-label="Notifications"><i class="ph ph-bell"></i></button><button class="round" data-a="more" aria-label="Settings"><i class="ph ph-gear"></i></button></div>
+  <button class="search btn2 press" data-a="search"><i class="ph ph-magnifying-glass"></i>${t("search_ph")}</button>
+  <div class="stag" id="feed" style="display:flex;flex-direction:column;gap:14px">${POSTS.map(postCard).join("")}</div>
+  <div><div class="head"><b>${t("tt")}</b></div>
+  <div class="card rows stag" style="padding:0 14px">${EVENTS.map((e, i) => `<button class="ev" style="--i:${i}" data-a="event" data-i="${i}"><span class="date ${e[0] === "today" ? "now" : ""}"><small>${t(e[0])}</small><b>${e[1]}</b></span><span class="tx"><b>${t("ev")[i]}</b><small>${evMeta(i)}</small></span>${S.going.has(i) ? `<i class="ph-fill ph-check-circle" style="color:var(--chk)"></i>` : `<i class="ph ph-${e[2]}"></i>`}</button>`).filter((x, i) => EVENTS[i][0] === "today" || EVENTS[i][0] === "tmrw").join("")}</div></div>
+  <div><div class="head"><b>${t("your_nets")}</b><button data-tab="net">${t("open")}</button></div>
+  <div class="nets">${myNets().map((m, i) => `<button class="card net press" data-net="${i}"><span class="ico"><i class="ph ph-${iconOf(m)}"></i></span><b>${sh(m)}</b><small>${relOf(m)} · ${netSize(m)}</small></button>`).join("")}</div></div>`;
+}
+function postCard(p, i) {
+  const shown = p.going.slice(-4);
+  const title = p.seed ? t("seed_title") : p.title, when = p.seed ? t("seed_when") : p.when, where = p.seed ? t("seed_where") : p.where;
+  const tag = p.type === 0 ? t("need", { n: p.need }) : p.type === 3 ? t("spots", { n: p.need }) : t("ty" + p.type);
+  return `<article class="need ${p.mine ? "mine" : ""}" style="--i:${i}">
+    <div class="top"><span><i class="ph ph-${p.icon}"></i>${esc(tag)}</span><span>${esc(when)}</span></div>
+    <div class="body"><div style="flex:1"><h3>${esc(title)}</h3><div class="loc"><i class="ph ph-map-pin"></i>${esc(where)} · ${t("by", { n: p.by === "you" ? t("you") : p.by })}</div></div>
+    <div class="pic"><svg viewBox="0 0 84 84" width="84" height="84"><rect width="84" height="84" fill="#2E9E57"/><g fill="#34A860"><rect y="0" width="84" height="12"/><rect y="24" width="84" height="12"/><rect y="48" width="84" height="12"/><rect y="72" width="84" height="12"/></g><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"><rect x="6" y="6" width="72" height="72" rx="2"/><line x1="6" y1="42" x2="78" y2="42"/><circle cx="42" cy="42" r="11"/><rect x="28" y="6" width="28" height="10"/><rect x="28" y="68" width="28" height="10"/></g><circle cx="52" cy="34" r="4" fill="#fff"/></svg></div></div>
+    <div class="ft"><span class="stack"><span class="avs">${shown.map((n, j) => av(n, 28, p.in && j === shown.length - 1 && n === S.name ? "pop" : "")).join("")}</span>${t("going", { n: p.going.length + p.extra })}</span>
+    <button class="in ${p.in ? "on" : ""}" data-a="in" data-i="${i}">${p.in ? `<i class="ph-fill ph-check-circle"></i>${t("youre_in")}` : `${t("in")} <i class="ph ph-arrow-right"></i>`}</button></div></article>`;
+}
+
+/* ---------- networks ---------- */
+function peopleOf(m) { return DIR.filter(p => p.major === m || p.sec === m).filter(p => S.filter === "All" || (S.filter === "Seniors" && p.y === "Senior") || (S.filter === "Alumni" && p.y === "Alumni") || (S.filter === "Can" && helpList(p)[0] !== "New here") || (S.filter === "Fresh" && p.y === "Freshman")); }
+function netDetail(m) {
+  const own = m === S.major || m === S.second, fol = S.follow.includes(m), h = hash(m), list = peopleOf(m);
+  const tagline = own ? (m === S.major ? t("ur_major") : S.mode === "minor" ? t("ur_minor") : t("ur_second")) : fol ? t("ur_follow") : t("members", { n: netSize(m) });
+  return `<div class="hero"><div class="r"><span class="ico"><i class="ph ph-${iconOf(m)}"></i></span><div><b>${mj(m)}</b><small>${t("stat", { a: netSize(m), b: 20 + h % 40, c: 4 + h % 8 })}</small></div></div>
+    <div class="acts">${own ? "" : `<button class="${fol ? "on" : ""}" data-a="follow" data-m="${m}"><i class="ph ph-${fol ? "check" : "plus"}"></i>${fol ? t("following") : t("follow")}</button>`}<button data-a="chat"><i class="ph ph-telegram-logo"></i>${t("gchat")}</button><button data-a="ask"><i class="ph ph-chat-circle-dots"></i>${t("ask")}</button>${own ? `<button data-filter="Alumni"><i class="ph ph-graduation-cap"></i>${t("mentors")}</button>` : ""}</div>
+    <div class="ft">${t("newweek", { n: 3 + h % 14 })} | ${tagline}</div></div>
+  <div class="hscroll">${["All","Seniors","Alumni","Can","Fresh"].map(f => `<button class="chip ${f === S.filter ? "on" : ""}" data-filter="${f}">${t("f_" + f)}</button>`).join("")}</div>
+  <div><div class="head"><b>${t("ask_t")}</b></div>
+  <div class="card rows stag" style="padding:0 14px">${list.length ? list.map((p, i) => `<div class="pp" style="--i:${i}" data-person="${DIR.indexOf(p)}">${av(p.n, 46)}<div class="tx"><b>${esc(p.n)}</b><small>${p.job ? t(p.job) : yr(p)} · ${sh(p.major)}</small><span class="badge ${p.job ? "g" : ""}">${p.job ? t("mentor") : helpList(p)[0] === "New here" ? t("newhere") : t("canhelp", { x: hname(helpList(p)[0]) })}</span></div><button class="send press" data-a="msg" data-n="${esc(p.n)}" aria-label="Message ${esc(p.n)}"><i class="ph ph-paper-plane-tilt"></i></button></div>`).join("") : `<div class="empty">${t("noone")}</div>`}</div></div>`;
+}
+function renderNet() {
+  let body;
+  if (!S.netTab) { const mine = myNets(); if (S.net >= mine.length) S.net = 0;
+    body = `<div class="hscroll">${mine.map((x, i) => `<button class="chip ${i === S.net ? "on" : ""}" data-net="${i}"><i class="ph ph-${iconOf(x)}"></i>${sh(x)}</button>`).join("")}</div>` + netDetail(mine[S.net]);
+  } else if (!S.openNet) {
+    body = `<div class="muted" style="font-size:13px;margin-top:-6px">${t("all_sub")}</div><div class="card rows stag" style="padding:0 14px">${MAJORS.map(([x, ic], i) => { const rel = relOf(x); return `<button class="nrow" style="--i:${i}" data-open="${x}"><span class="ico"><i class="ph ph-${ic}"></i></span><span class="tx"><b>${mj(x)}</b><small>${t("members", { n: netSize(x) })}</small></span>${rel ? `<span class="badge g">${rel}</span>` : ""}<i class="ph ph-caret-right"></i></button>`; }).join("")}</div>`;
+  } else body = `<button class="backl" data-a="netback"><i class="ph ph-arrow-left"></i>${t("back_all")}</button>` + netDetail(S.openNet);
+  $("p-net").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h1 class="tt">${t("nets")}</h1><button class="round" data-a="search" aria-label="Search people"><i class="ph ph-magnifying-glass"></i></button></div>
+  <div class="seg ${S.netTab ? "r" : ""}" style="flex:none"><span class="knob"></span><button class="${S.netTab ? "" : "on"}" data-ntab="0">${t("my_nets")}</button><button class="${S.netTab ? "on" : ""}" data-ntab="1">${t("all_nets")}</button></div>` + body;
+}
+
+/* ---------- clubs ---------- */
+function renderClubs() {
+  const names = t("cl");
+  $("p-clubs").innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1 class="tt">${t("clubs_t")}</h1><button class="round" data-a="csearch" aria-label="Search clubs"><i class="ph ph-magnifying-glass"></i></button></div>
+  <div class="hscroll">${["All","Academic","Sports","Arts","Volunteering"].map(f => `<button class="chip ${f === S.clubCat ? "on" : ""}" data-cat="${f}">${t("c_" + f)}</button>`).join("")}</div>
+  <div class="ann" data-a="event" data-i="0"><div class="k"><i class="ph ph-megaphone"></i>${t("coord", { c: names[0] })}</div><h3>${t("ws")}</h3>
+    <div class="r"><span><i class="ph ph-calendar-blank"></i> ${t("w_today")}, 16:00 · ${t("pl")[0]}</span><button class="go ${S.going.has(0) ? "on" : ""}" data-a="rsvp" data-i="0">${S.going.has(0) ? `<i class="ph ph-check"></i>${t("goingl")}` : t("illgo")}</button></div></div>
+  <div class="stag" style="display:flex;flex-direction:column;gap:10px">${CLUBS.map((c, i) => [c, i]).filter(([c]) => S.clubCat === "All" || c[1] === S.clubCat).map(([c, i], k) => `<div class="card club" style="--i:${k}" data-a="club" data-ci="${i}"><span class="ico"><i class="ph ph-${c[0]}"></i></span><div class="tx"><b>${names[i]}</b><small><i class="ph ph-telegram-logo"></i>${t("members", { n: c[2] })}</small></div><button class="join ${c[3] ? "on" : ""}" data-club="${i}">${c[3] ? `<i class="ph ph-check"></i>${t("joined")}` : t("join")}</button></div>`).join("")}</div>`;
+}
+
+/* ---------- profiles ---------- */
+const meObj = () => ({ n: S.name, full: S.name === "Asadullah" ? "Asadullah Baxodirov" : S.name, y: S.year, major: S.major, sec: S.second, mode: S.mode, interests: S.interests, help: S.help, me: true });
+const CLASS = { Freshman: 2030, Sophomore: 2029, Junior: 2028, Senior: 2027, Graduate: 2028 };
+function profileHTML(p) {
+  const me = !!p.me, h = hash(p.n), mut = me ? [] : mutualOf(p);
+  const xp = me ? 640 : 180 + h % 760, lvl = me ? 7 : 2 + Math.floor(xp / 140);
+  const line = p.job ? t(p.job) : p.y === "Alumni" ? yr(p) : `${yr(p)} · ${t("classof", { y: CLASS[p.y] })}`;
+  const bio = p.mode === "minor" ? t("bio_minor", { a: sh(p.major), b: sh(p.sec) }) : t("bio_second", { a: sh(p.major), b: sh(p.sec) });
+  const st = [connCount(p), clubsOf(p).length, eventsOf(p).length];
+  return `<div class="pcard" data-xp="${xp}"><div class="ph-head"><div ${coverAttr(p)}></div>
+    ${me ? `<button class="covbtn" data-a="media" data-k="cover"><i class="ph ph-image"></i>${t("cover_btn")}</button><button class="cam" data-a="media" data-k="avatar" aria-label="${t("ch_photo")}"><i class="ph-fill ph-camera"></i></button>` : ""}
+    ${me ? `<button class="connect" data-a="edit"><i class="ph ph-pencil-simple"></i>${t("edit")}</button>` : connBtn("pill", p.n)}
+    <div class="ring" ${me ? `data-a="media" data-k="avatar"` : ""}><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="55"/><circle class="arc2" cx="58" cy="58" r="55"/></svg>${av(p.n, 94, "me")}</div>
+    <span class="lv">Lv ${lvl}</span></div>
+    <div class="pinfo"><h2>${esc(p.full || p.n)}</h2><p>${esc(line)}<br>${esc(bio)}</p>
+    <div class="exp">${t("exp")}<span class="bars">${"<i></i>".repeat(22)}</span><b class="xp">0 / 1000</b></div></div>
+    <div class="stats"><button class="sbtn" data-a="conns" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[0]}">0</b><small>${t("st_conn")}</small></button><button class="sbtn" data-a="plist" data-kind="clubs" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[1]}">0</b><small>${t("st_clubs")}</small></button><button class="sbtn" data-a="plist" data-kind="events" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[2]}">0</b><small>${t("st_events")}</small></button></div>
+    ${mut.length ? `<button class="mutual" data-a="conns" data-who="${DIR.indexOf(p)}" data-mt="1"><span class="avs">${mut.slice(0, 3).map(q => av(q.n, 24)).join("")}</span>${mut.length === 1 ? t("mutual_one") : t("mutual_line", { n: mut.length })}</button>` : ""}
+    <div class="soc"><button data-a="soc" data-n="Telegram" aria-label="Telegram"><i class="ph ph-telegram-logo"></i></button><button data-a="soc" data-n="Instagram" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></button><button data-a="soc" data-n="LinkedIn" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></button></div></div>`;
+}
+const acadHTML = p => `<div class="card rows acad">${[[t("major"), p.major], [p.mode === "minor" ? t("minor") : t("second"), p.sec]].map(r => `<div class="pp"><span class="ico"><i class="ph ph-${iconOf(r[1])}"></i></span><div class="tx"><small style="margin:0">${r[0]}</small><b>${mj(r[1])}</b></div></div>`).join("")}</div>`;
+function interestsHTML(p) {
+  const me = !!p.me;
+  const chips = p.interests.map((x, i) => `<span class="ichip ${!me && S.interests.includes(x) ? "same" : ""}" style="--i:${i}"><i class="ph ph-${ICONS[x] || "sparkle"}"></i>${esc(iname(x))}</span>`).join("");
+  return `<div><div class="head"><b>${t("interests")}</b>${me ? `<button data-a="iedit">${t("edit")}</button>` : ""}</div>
+  ${me && !p.interests.length ? `<div class="muted" style="font-size:13px;margin-bottom:10px">${t("int_empty")}</div>` : ""}
+  <div class="wrap">${chips}${me ? `<button class="ichip addc" data-a="iedit" style="--i:${p.interests.length}"><i class="ph ph-plus"></i>${t("add")}</button>` : ""}</div></div>`;
+}
+function helpHTML(p) {
+  const me = !!p.me, list = helpList(p);
+  return `<div><div class="head"><b>${me ? t("canhelp_me") : t("canhelp_t")}</b>${me ? `<button data-a="hedit">${t("edit")}</button>` : ""}</div>
+  ${me && !list.length ? `<div class="muted" style="font-size:13px;margin-bottom:10px">${t("help_empty")}</div>` : ""}
+  <div class="wrap">${list.map((x, i) => `<span class="ichip" style="--i:${i}"><i class="ph ph-${HICONS[x] || "hand-heart"}"></i>${esc(x === "New here" ? t("newhere") : hname(x))}</span>`).join("")}${me ? `<button class="ichip addc" data-a="hedit" style="--i:${list.length}"><i class="ph ph-plus"></i>${t("add")}</button>` : ""}</div></div>`;
+}
+function renderMe() { const me = meObj(); $("p-me").innerHTML = profileHTML(me) + interestsHTML(me) + helpHTML(me) + acadHTML(me); animateCard($("p-me")); }
+function animateCard(root) {
+  const xp = +root.querySelector(".pcard").dataset.xp, lit = Math.round(xp / 1000 * 22);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.querySelector(".arc2").style.strokeDashoffset = 345 * (1 - xp / 1000);
+    root.querySelector(".lv").style.transform = "scale(1)";
+    const cam = root.querySelector(".cam"); if (cam) cam.style.transform = "scale(1)";
+    [...root.querySelector(".bars").children].forEach((b, i) => setTimeout(() => { if (i < lit) b.style.background = COLS[Math.min(13, Math.floor(i * 14 / lit))]; }, 300 + i * 45));
+    count(root.querySelector(".xp"), xp, v => `${v} / 1000`);
+    root.querySelectorAll("[data-to]").forEach(el => count(el, +el.dataset.to, v => v));
+  }));
+}
+function count(el, to, fmt) { const t0 = performance.now(), d = 1100; const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function renderPerson(i) {
+  S.pi = i; const p = DIR[i], shared = p.interests.filter(x => S.interests.includes(x));
+  $("personBody").innerHTML = `<div style="display:flex;align-items:center;gap:10px"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><b style="font-size:17px">${t("profile")}</b></div>`
+    + profileHTML(p)
+    + (shared.length ? `<div class="shared"><i class="ph-fill ph-heart"></i>${t("both", { x: shared.map(iname).join(", ") })}</div>` : "")
+    + interestsHTML(p) + acadHTML(p) + helpHTML(p)
+    + `<button class="btn" data-a="msg" data-n="${esc(p.n)}" style="flex:none"><i class="ph ph-paper-plane-tilt"></i>${t("msg_tg")}</button>`;
+  animateCard($("personBody"));
+}
+
+/* ---------- clubs + events ---------- */
+const backRow = title => `<div class="chead"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><div><b>${title}</b></div></div>`;
+const personRow = (q, i) => `<div class="crow" style="--i:${i}" data-person="${DIR.indexOf(q)}">${av(q.n, 44)}<div class="tx"><b>${esc(q.n)}</b><small>${q.job ? t(q.job) : yr(q)} · ${sh(q.major)}</small></div>${connBtn("icon", q.n)}</div>`;
+const meRow = i => `<div class="crow" style="--i:${i}">${av(S.name, 44)}<div class="tx"><b>${esc(S.name)}</b><small>${yr(meObj())} · ${sh(S.major)}</small></div><span class="youb">${t("you_b")}</span></div>`;
+const evRow = (i, k) => { const e = EVENTS[i]; return `<button class="ev" style="--i:${k}" data-a="event" data-i="${i}"><span class="date ${e[0] === "today" ? "now" : "fut"}"><small>${t(e[0])}</small><b>${e[1]}</b></span><span class="tx"><b>${t("ev")[i]}</b><small>${evMeta(i)}</small></span>${S.going.has(i) ? `<i class="ph-fill ph-check-circle" style="color:var(--chk)"></i>` : `<i class="ph ph-caret-right"></i>`}</button>`; };
+const clubRow = (i, k) => { const c = CLUBS[i]; return `<div class="card club" style="--i:${k}" data-a="club" data-ci="${i}"><span class="ico"><i class="ph ph-${c[0]}"></i></span><div class="tx"><b>${t("cl")[i]}</b><small><i class="ph ph-telegram-logo"></i>${t("members", { n: c[2] })}</small></div><button class="join ${c[3] ? "on" : ""}" data-club="${i}">${c[3] ? `<i class="ph ph-check"></i>${t("joined")}` : t("join")}</button></div>`; };
+function avLine(list, label) { return `<div class="avline"><span class="avs">${list.slice(0, 5).map(q => av(q.n, 30)).join("")}</span>${label}</div>`; }
+function renderClub(ci) {
+  const c = CLUBS[ci], ppl = clubPeople(ci), coord = ppl.find(q => q.y === "Senior") || ppl[0] || DIR[ci], evs = EVENTS.map((e, i) => i).filter(i => EVENTS[i][3] === ci);
+  $("clubBody").innerHTML = backRow(t("club_t"))
+    + `<div class="band" style="background:${CATG[c[1]]}"><i class="ph ph-${c[0]}" style="opacity:.25;font-size:120px"></i></div>
+    <div class="chero"><span class="bigico"><i class="ph ph-${c[0]}"></i></span><h2>${t("cl")[ci]}</h2><small>${t("c_" + c[1])} · ${t("members", { n: c[2] })}</small></div>
+    <div class="acts2"><button class="btn join2 ${c[3] ? "on" : ""}" data-club="${ci}" data-big="1">${c[3] ? `<i class="ph ph-check"></i>${t("joined")}` : `<i class="ph ph-plus"></i>${t("join")}`}</button><button class="btn ghost" data-a="chat"><i class="ph ph-telegram-logo"></i>${t("open_group")}</button></div>
+    <div><div class="head"><b>${t("about_t")}</b></div><div class="card about">${t("cld")[ci]}</div></div>
+    <div><div class="head"><b>${t("coordinator")}</b></div><div class="card" style="padding:0 14px">${personRow(coord, 0)}</div></div>
+    <div><div class="head"><b>${t("upcoming")}</b></div>${evs.length ? `<div class="card rows" style="padding:0 14px">${evs.map(evRow).join("")}</div>` : `<div class="card empty">${t("no_events")}</div>`}</div>
+    <div><div class="head"><b>${t("members_t")}</b></div>${avLine(ppl, t("members", { n: c[2] }))}<div class="card rows stag" style="padding:0 14px;margin-top:10px">${(c[3] ? meRow(0) : "") + ppl.slice(0, 6).map((q, i) => personRow(q, i + 1)).join("")}</div></div>`;
+}
+function renderEvent(i) {
+  const e = EVENTS[i], ppl = evPeople(i), going = S.going.has(i), ci = e[3];
+  $("eventBody").innerHTML = backRow(t("evt"))
+    + `<div class="band" style="background:${evGrad(i)}"><span class="dchip">${t(e[0])} · ${e[1]}</span><i class="ph ph-${e[2]}"></i></div>
+    <h2 class="etitle">${t("ev")[i]}</h2>
+    <div class="card rows">
+      <button class="irow" ${ci >= 0 ? `data-a="club" data-ci="${ci}"` : `data-a="chat"`}><span class="ico"><i class="ph ph-${ci >= 0 ? CLUBS[ci][0] : "graduation-cap"}"></i></span><span class="tx"><small>${t("hostby")}</small><b>${evHost(i)}</b></span><i class="ph ph-caret-right"></i></button>
+      <div class="irow"><span class="ico"><i class="ph ph-calendar-blank"></i></span><span class="tx"><small>${t("f_when")}</small><b>${t("w_" + e[0])}, ${e[1]}</b></span></div>
+      <div class="irow"><span class="ico"><i class="ph ph-map-pin"></i></span><span class="tx"><small>${t("f_where")}</small><b>${t("pl")[i]}</b></span></div></div>
+    <div><div class="head"><b>${t("details")}</b></div><div class="card about">${t("evd")[i]}</div></div>
+    <div class="acts2"><button class="btn ${going ? "on" : ""}" data-a="rsvp" data-i="${i}">${going ? `<i class="ph ph-check"></i>${t("goingl")}` : `<i class="ph ph-hand-waving"></i>${t("illgo")}`}</button><button class="round" data-a="cal" aria-label="${t("add_cal")}"><i class="ph ph-calendar-plus"></i></button><button class="round" data-a="share" aria-label="${t("share")}"><i class="ph ph-share-fat"></i></button></div>
+    <div><div class="head"><b>${t("going_t")}</b></div>${avLine((going ? [{ n: S.name }] : []).concat(ppl), t("going", { n: evCount(i) }))}
+    <div class="card rows stag" style="padding:0 14px;margin-top:10px">${(going ? meRow(0) : "") + ppl.slice(0, 6).map((q, k) => personRow(q, k + 1)).join("") || `<div class="empty">${t("nobody")}</div>`}</div></div>`;
+}
+function renderPList(x) {
+  const [kind, who] = x, p = who === "me" ? meObj() : DIR[who];
+  const ids = kind === "clubs" ? clubsOf(p) : eventsOf(p);
+  $("plistBody").innerHTML = `<div class="chead"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><div><b>${esc(p.full || p.n)}</b><small>${t(kind === "clubs" ? "my_clubs" : "my_events")} · ${ids.length}</small></div></div>`
+    + (ids.length ? (kind === "clubs" ? `<div class="stag" style="display:flex;flex-direction:column;gap:10px">${ids.map(clubRow).join("")}</div>` : `<div class="card rows stag" style="padding:0 14px">${ids.map(evRow).join("")}</div>`) : `<div class="card empty">${t(kind === "clubs" ? "no_clubs" : "no_evts")}</div>`);
+}
+function toggleGoing(i) { const on = !S.going.has(i); on ? S.going.add(i) : S.going.delete(i); toast(on ? t("t_going") : t("t_notgoing")); refreshAll(); }
+function refreshAll() { if (cur === "main") renderTab(); else if (STK[cur] && STK[cur].length) { const pad = $(cur).querySelector(".pad"), y = pad.scrollTop; RND[cur](top(cur)); pad.scrollTop = y; } }
+
+/* ---------- search ---------- */
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function hl(text, q) { let out = esc(text); q.trim().split(/\s+/).filter(Boolean).forEach(w => { out = out.replace(new RegExp("(" + reEsc(esc(w)) + ")(?![^<]*>)", "ig"), "<mark>$1</mark>"); }); return out; }
+const hay = p => [p.n, yr(p), p.y, p.job ? t(p.job) + " " + L.en[p.job] : "", p.major, p.sec, mj(p.major), mj(p.sec), sh(p.major), sh(p.sec), helpList(p).join(" "), ...helpList(p).map(hname), ...p.interests, ...p.interests.map(iname)].join(" ").toLowerCase();
+function renderSearch() {
+  $("searchBody").innerHTML = `
+  <div class="sbar"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><label class="search"><i class="ph ph-magnifying-glass muted"></i><input id="sq" placeholder="${t("search_ph2")}" value="${esc(S.sq)}" autocomplete="off" enterkeyhint="search"></label></div>
+  <div class="hscroll">${["All","Students","Alumni","Same"].map(f => `<button class="chip ${f === S.sf ? "on" : ""}" data-sf="${f}">${t("sf_" + f)}</button>`).join("")}</div>
+  <div id="sres" style="display:flex;flex-direction:column"></div>`;
+  renderResults();
+}
+function resRow(p, q, i) {
+  const shared = p.interests.filter(x => S.interests.includes(x)), words = q.split(/\s+/).filter(Boolean);
+  const hit = words.length ? p.interests.filter(x => words.some(w => x.toLowerCase().includes(w) || iname(x).toLowerCase().includes(w))) : [];
+  const why = hit.length ? `<div class="why"><i class="ph ph-sparkle"></i>${t("why_int", { x: hl(hit.map(iname).join(", "), q) })}</div>` : shared.length ? `<div class="why"><i class="ph-fill ph-heart"></i>${t("why_both", { x: esc(shared.slice(0, 2).map(iname).join(" & ")) })}</div>` : "";
+  return `<div class="res" style="--i:${i}" data-person="${DIR.indexOf(p)}">${av(p.n, 46)}<div class="tx"><b>${hl(p.n, q)}</b><small>${hl(p.job ? t(p.job) : yr(p), q)} · ${hl(sh(p.major), q)} / ${hl(sh(p.sec), q)}</small>${why}</div>${connBtn("icon", p.n)}</div>`;
+}
+function renderResults() {
+  const q = S.sq.trim().toLowerCase();
+  const pool = DIR.filter(p => S.sf === "All" || (S.sf === "Students" && p.y !== "Alumni") || (S.sf === "Alumni" && p.y === "Alumni") || (S.sf === "Same" && p.interests.some(x => S.interests.includes(x))));
+  let html;
+  if (!q) {
+    const sug = pool.map(p => [p, p.interests.filter(x => S.interests.includes(x)).length + (p.major === S.major || p.sec === S.major ? 1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    html = `<div class="sec-t">${t("try")}</div><div class="sug">${t("tries").map(x => `<button class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+    <div class="sec-t" style="margin-top:18px">${t("pymk")}</div><div class="card rows stag" style="padding:0 14px">${sug.map(([p], i) => resRow(p, "", i)).join("")}</div>`;
+  } else {
+    const r = pool.filter(p => { const h = hay(p); return q.split(/\s+/).every(w => h.includes(w)); });
+    html = `<div class="sec-t">${r.length === 1 ? t("found1") : t("foundn", { n: r.length })}</div>` + (r.length ? `<div class="card rows stag" style="padding:0 14px">${r.map((p, i) => resRow(p, q, i)).join("")}</div>` : `<div class="card empty">${t("nomatch", { q: esc(S.sq) })}<br>${t("nomatch2")}</div>`);
+  }
+  $("sres").innerHTML = html;
+}
+
+/* ---------- interests editor ---------- */
+let tmpI, EM = "int";
+const ED = { int: { groups: IGROUPS, custom: CUSTOM, max: 10, title: "your_int", sub: "pick10", ph: "own_ph", count: "selcount", tmax: "t_max", icon: x => ICONS[x] || "sparkle", name: iname, saved: "t_int", all: () => ALLI },
+             help: { groups: HGROUPS, custom: HCUSTOM, max: 8, title: "help_title", sub: "help_sub", ph: "help_ph", count: "selcount8", tmax: "t_max8", icon: x => HICONS[x] || "hand-heart", name: hname, saved: "t_help", all: () => HGROUPS.flatMap(g => g[1]) } };
+function openEditor(mode) { EM = mode; const c = ED[mode]; tmpI = new Set(mode === "int" ? S.interests : S.help); $("iTitle").textContent = t(c.title); $("iSub").textContent = t(c.sub); $("iList").scrollTop = 0; renderIList(); $("ipick").classList.add("on"); }
+const openInterests = () => openEditor("int");
+function renderConns() {
+  const who = top("conns"), p = who === "me" ? meObj() : DIR[who], me = who === "me";
+  const all = connsOf(p).concat(!me && MYC.has(p.n) ? [{ you: true, n: S.name }] : []);
+  const second = me ? DIR.filter(q => PEND.has(q.n)) : mutualOf(p);
+  const list = (S.ctab ? second : all).filter(q => !S.cq || (q.n + " " + (q.you ? "" : sh(q.major) + " " + mj(q.major) + " " + yr(q))).toLowerCase().includes(S.cq.toLowerCase()));
+  $("connsBody").innerHTML = `<div class="chead"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><div><b>${esc(p.full || p.n)}</b><small>${t("conns_of")}</small></div></div>
+  <div class="seg ${S.ctab ? "r" : ""}" style="flex:none"><span class="knob"></span><button class="${S.ctab ? "" : "on"}" data-ctab="0">${t("conns_all", { n: all.length })}</button><button class="${S.ctab ? "on" : ""}" data-ctab="1">${me ? t("pending_tab", { n: second.length }) : t("mutual_tab", { n: second.length })}</button></div>
+  <label class="search"><i class="ph ph-magnifying-glass muted"></i><input id="cq" placeholder="${t("search_conn")}" value="${esc(S.cq)}" autocomplete="off"></label>
+  <div id="clist"></div>`;
+  renderCList(list);
+}
+function renderCList(list) {
+  $("clist").innerHTML = list.length ? `<div class="card rows stag" style="padding:0 14px">${list.map((q, i) => q.you
+    ? `<div class="crow" style="--i:${i}">${av(S.name, 46)}<div class="tx"><b>${esc(S.name)}</b><small>${yr(meObj())} · ${sh(S.major)}</small></div><span class="youb">${t("you_b")}</span></div>`
+    : `<div class="crow" style="--i:${i}" data-person="${DIR.indexOf(q)}">${av(q.n, 46)}<div class="tx"><b>${hl(q.n, S.cq)}</b><small>${q.job ? t(q.job) : yr(q)} · ${sh(q.major)}</small>${MYC.has(q.n) && top("conns") !== "me" ? `<span class="badge g" style="margin-top:4px">${t("mutual")}</span>` : ""}</div>${connBtn("icon", q.n)}</div>`).join("")}</div>`
+    : `<div class="card empty">${t("no_conns")}</div>`;
+}
+function openPerson(i) { openScr("person", i); }
+function openConns(who, tab) { S.ctab = tab || 0; S.cq = ""; openScr("conns", who); }
+function renderIList() {
+  const l = $("iList"), top = l.scrollTop;
+  const c = ED[EM], groups = c.custom.length ? [...c.groups, ["g_Own", c.custom]] : c.groups;
+  l.innerHTML = `<div class="newi"><input id="newi" placeholder="${t(c.ph)}" maxlength="24" autocomplete="off"><button data-a="iadd">${t("add_btn")}</button></div>`
+    + groups.map(([g, xs]) => `<div class="igrp"><div class="sec-t">${t(g)}</div><div class="wrap">${xs.map(x => `<button class="chip ${tmpI.has(x) ? "on" : ""}" data-int="${esc(x)}"><i class="ph ph-${c.icon(x)}"></i>${esc(c.name(x))}</button>`).join("")}</div></div>`).join("");
+  l.scrollTop = top; $("iCount").textContent = t(c.count, { n: tmpI.size });
+}
+function addCustom() {
+  const v = ($("newi").value || "").trim().replace(/\s+/g, " "); if (!v) return;
+  const name = v[0].toUpperCase() + v.slice(1);
+  const c = ED[EM], known = c.all().concat(c.custom).find(x => x.toLowerCase() === name.toLowerCase() || c.name(x).toLowerCase() === name.toLowerCase());
+  if (!known) c.custom.push(name);
+  if (tmpI.size >= c.max) { renderIList(); return toast(t(c.tmax)); }
+  tmpI.add(known || name); renderIList();
+}
+
+/* ---------- photo + cover ---------- */
+let MK = "avatar";
+function renderMedia() {
+  const k = MK, has = S[k], src = S[k + "Src"] || (has && !has.startsWith("preset:") ? has : null);
+  $("mBody").innerHTML = `<h3>${t(k === "avatar" ? "ch_photo" : "ch_cover")}</h3>
+  <button class="opt" data-a="upload"><span class="ico"><i class="ph ph-upload-simple"></i></span><span>${t("upload")}</span></button>
+  ${src ? `<button class="opt" data-a="readjust"><span class="ico"><i class="ph ph-crop"></i></span><span>${t("adjust")}</span></button>` : ""}
+  ${has ? `<button class="opt" data-a="mremove"><span class="ico" style="color:#E5484D"><i class="ph ph-trash"></i></span><span>${t("remove")}</span></button>` : ""}
+  ${k === "cover" ? `<div class="sec-t" style="margin-top:12px">${t("presets")}</div><div class="presets">${["clouds", ...Object.keys(PRESET)].map(p => `<button class="pre ${(S.cover === "preset:" + p) || (p === "clouds" && !S.cover) ? "on" : ""}" data-preset="${p}"><span style="background:${p === "clouds" ? "radial-gradient(30px 14px at 35% 55%,rgba(255,255,255,.95),transparent 70%),radial-gradient(34px 16px at 68% 45%,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#A9C1E3,#D5E2F3)" : PRESET[p]}"></span>${t("p_" + p)}</button>`).join("")}</div>` : ""}`;
+}
+const CR = { kind: "avatar", src: null, iw: 0, ih: 0, fw: 0, fh: 0, z: 1, s0: 1, x: 0, y: 0 };
+function openCrop(kind, src) {
+  const im = new Image();
+  im.onload = () => {
+    Object.assign(CR, { kind, src, iw: im.naturalWidth, ih: im.naturalHeight, z: 1, x: 0, y: 0 });
+    const ci = $("cimg"); ci.src = src; ci.style.width = CR.iw + "px"; ci.style.height = CR.ih + "px";
+    $("crop").dataset.kind = kind; $("cTitle").textContent = t(kind === "avatar" ? "crop_avatar" : "crop_cover");
+    $("crop").classList.add("on");
+    requestAnimationFrame(() => { const st = $("cstage"), W = st.clientWidth, H = st.clientHeight;
+      if (kind === "avatar") CR.fw = CR.fh = Math.min(W - 48, H - 40, 300); else { CR.fw = W - 24; CR.fh = Math.round(CR.fw * 150 / 326); }
+      const m = $("cmask"); m.style.width = CR.fw + "px"; m.style.height = CR.fh + "px";
+      CR.s0 = Math.max(CR.fw / CR.iw, CR.fh / CR.ih); $("czoom").value = 1; layoutCrop(); });
+  };
+  im.onerror = () => toast(t("t_bad"));
+  im.src = src;
+}
+function layoutCrop() {
+  const sc = CR.s0 * CR.z, mx = Math.max(0, (CR.iw * sc - CR.fw) / 2), my = Math.max(0, (CR.ih * sc - CR.fh) / 2);
+  CR.x = Math.max(-mx, Math.min(mx, CR.x)); CR.y = Math.max(-my, Math.min(my, CR.y));
+  $("cimg").style.transform = `translate(-50%,-50%) translate(${CR.x}px,${CR.y}px) scale(${sc})`;
+}
+function zoomTo(z) { z = Math.max(1, Math.min(4, z)); const r = z / CR.z; CR.x *= r; CR.y *= r; CR.z = z; $("czoom").value = z; layoutCrop(); }
+function saveCrop() {
+  const sc = CR.s0 * CR.z, ow = CR.kind === "avatar" ? 400 : 900, oh = CR.kind === "avatar" ? 400 : Math.round(900 * CR.fh / CR.fw);
+  const c = document.createElement("canvas"); c.width = ow; c.height = oh; const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage($("cimg"), (CR.iw * sc / 2 - CR.x - CR.fw / 2) / sc, (CR.ih * sc / 2 - CR.y - CR.fh / 2) / sc, CR.fw / sc, CR.fh / sc, 0, 0, ow, oh);
+  let url; try { url = c.toDataURL("image/jpeg", .86); } catch (e) { return toast(t("t_bad")); }
+  S[CR.kind] = url; S[CR.kind + "Src"] = CR.src; storeMedia();
+  $("crop").classList.remove("on"); refreshMe(); toast(t(CR.kind === "avatar" ? "t_photo" : "t_cover"));
+}
+function refreshMe() { if (cur === "main") renderTab(); if ($("setupBody").innerHTML) renderSetup(); }
+{ const st = $("cstage"), ptr = new Map(); let pinch = null;
+  st.addEventListener("pointerdown", e => { st.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: CR.z }; } });
+  st.addEventListener("pointermove", e => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptr.size === 1) { CR.x += dx; CR.y += dy; layoutCrop(); } else if (ptr.size === 2 && pinch) { const [a, b] = [...ptr.values()]; zoomTo(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); } });
+  const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  st.addEventListener("wheel", e => { e.preventDefault(); zoomTo(CR.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); }, { passive: false });
+  $("czoom").addEventListener("input", e => zoomTo(+e.target.value));
+  $("file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) return toast(t("t_bad")); $("msheet").classList.remove("on"); openCrop(MK, URL.createObjectURL(f)); });
+}
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  const i = ["light","dark","system"].indexOf(S.theme);
+  $("settBody").innerHTML = `<h3>${t("settings")}</h3>
+  <div class="sec-t" style="margin-top:6px">${t("theme")}</div>
+  <div class="seg s3 ${i === 1 ? "p1" : i === 2 ? "p2" : ""}" style="margin-bottom:18px"><span class="knob"></span>${[["light","sun"],["dark","moon"],["system","device-mobile"]].map(([k, ic]) => `<button class="${S.theme === k ? "on" : ""}" data-th="${k}"><i class="ph ph-${ic}"></i>${t(k)}</button>`).join("")}</div>
+  <div class="sec-t">${t("lang")}</div>
+  ${[["uz","O‘zbekcha"],["ru","Русский"],["en","English"]].map(([k, n]) => `<button class="opt" data-lang="${k}"><span class="ico">${k.toUpperCase()}</span><span>${n}</span>${S.lang === k ? `<i class="ph-fill ph-check-circle"></i>` : ""}</button>`).join("")}`;
+}
+
+/* ---------- create ---------- */
+function renderCreate(keep) {
+  if (!keep || !S.post) S.post = { type: 0, title: t("def0"), when: t("def_when"), where: t("def_where"), need: 3, feed: true };
+  const p = S.post;
+  $("createBody").innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1 class="tt">${t("new_post")}</h1><button class="round" data-a="cclose" aria-label="Close"><i class="ph ph-x"></i></button></div>
+  <div class="muted" style="font-size:13px;font-weight:600">${t("what")}</div>
+  <div class="types">${TYPES.map((ic, i) => `<button class="type ${i === p.type ? "on" : ""}" data-type="${i}"><span class="ico"><i class="ph ph-${ic}"></i></span>${t("ty" + i)}</button>`).join("")}</div>
+  <div class="card rows form">
+    <div class="row"><i class="ph ph-pencil-simple"></i><label>${t("f_title")}<input data-f="title" value="${esc(p.title)}" maxlength="40"></label></div>
+    <div class="row"><i class="ph ph-clock"></i><label>${t("f_when")}<input data-f="when" value="${esc(p.when)}" maxlength="24"></label></div>
+    <div class="row"><i class="ph ph-map-pin"></i><label>${t("f_where")}<input data-f="where" value="${esc(p.where)}" maxlength="30"></label></div>
+    ${p.type === 0 || p.type === 3 ? `<div class="row"><i class="ph ph-users-three"></i><b>${p.type ? t("spots_l") : t("players")}</b><span class="stp"><button data-a="minus" aria-label="−"><i class="ph ph-minus"></i></button><span id="need">${p.need}</span><button data-a="plus" aria-label="+"><i class="ph ph-plus"></i></button></span></div>` : ""}
+    <div class="row"><i class="ph ph-house"></i><b>${t("show_home")}</b><button class="tgl ${p.feed ? "on" : ""}" data-a="feed" aria-label="${t("show_home")}"><i></i></button></div></div>
+  <div class="swipe" id="swipe"><span>${t("swipe")}</span><button class="k" id="knob" aria-label="${t("swipe")}"><i class="ph ph-arrow-right"></i></button></div>`;
+  bindSwipe();
+}
+function bindSwipe() {
+  const tr = $("swipe"), k = $("knob"); let x0 = null, dx = 0;
+  const max = () => tr.clientWidth - k.offsetWidth - 10;
+  k.addEventListener("pointerdown", e => { x0 = e.clientX; k.setPointerCapture(e.pointerId); k.style.transition = "none"; });
+  k.addEventListener("pointermove", e => { if (x0 === null) return; dx = Math.max(0, Math.min(max(), e.clientX - x0)); k.style.transform = `translateX(${dx}px)`; tr.querySelector("span").style.opacity = 1 - dx / max(); });
+  const end = () => { if (x0 === null) return; x0 = null; k.style.transition = "transform .4s cubic-bezier(.3,1.3,.5,1)"; if (dx > max() * .8) { k.style.transform = `translateX(${max()}px)`; publish(); } else { k.style.transform = ""; tr.querySelector("span").style.opacity = 1; } dx = 0; };
+  k.addEventListener("pointerup", end); k.addEventListener("pointercancel", end);
+  k.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); publish(); } });
+}
+function publish() {
+  const p = S.post;
+  if (p.feed) POSTS.unshift({ type: p.type, need: p.need, icon: TYPES[p.type], title: p.title || t("ty" + p.type), when: p.when, where: p.where, by: "you", going: [S.name], extra: 0, in: true, mine: true });
+  $("done").classList.add("on");
+  setTimeout(() => { $("done").classList.remove("on"); back(); setTab("home"); toast(p.feed ? t("t_live") : t("t_net")); setTimeout(() => POSTS.forEach(x => x.mine = false), 3500); }, 1300);
+}
+
+/* ---------- tabs ---------- */
+function moveInd() { const on = document.querySelector(".tab.on"), ind = $("ind"); if (!on) return; ind.style.width = on.offsetWidth + "px"; ind.style.transform = `translateX(${on.offsetLeft}px)`; }
+function renderTab() { ({ home: renderHome, net: renderNet, clubs: renderClubs, me: renderMe })[S.tab](); }
+function setTab(x) {
+  S.tab = x;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === x));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + x));
+  renderTab(); $("view").scrollTop = 0; moveInd();
+}
+
+/* ---------- events ---------- */
+P.addEventListener("click", e => {
+  const el = e.target.closest("button,[data-person],[data-a]"); if (!el) return;
+  const d = el.dataset, a = d.a;
+  if (d.tab) return setTab(d.tab);
+  if (d.lang) { S.lang = d.lang; applyLang(); return toast(t("t_lang")); }
+  if (d.th) { S.theme = d.th; applyTheme(); return renderSettings(); }
+  if (d.preset) { S.cover = d.preset === "clouds" ? null : "preset:" + d.preset; S.coverSrc = null; storeMedia(); renderMedia(); refreshMe(); return toast(t("t_cover")); }
+  if (d.person !== undefined) return openPerson(+d.person);
+  if (d.ctab !== undefined) { S.ctab = +d.ctab; return renderConns(); }
+  if (d.year) { S.year = d.year; return renderSetup(); }
+  if (d.mode) { S.mode = d.mode; return renderSetup(); }
+  if (d.opt) { S[S.pick] = d.opt; if (S.second === S.major) S.second = MAJORS.find(m => m[0] !== S.major)[0]; $("picker").classList.remove("on"); return renderSetup(); }
+  if (d.ntab !== undefined) { S.netTab = +d.ntab; S.openNet = null; S.filter = "All"; return renderNet(); }
+  if (d.open) { S.openNet = d.open; S.filter = "All"; renderNet(); return $("view").scrollTop = 0; }
+  if (d.net !== undefined) { S.net = +d.net; S.netTab = 0; S.filter = "All"; if (S.tab !== "net") return setTab("net"); return renderNet(); }
+  if (d.filter) { S.filter = d.filter; return renderNet(); }
+  if (d.cat) { S.clubCat = d.cat; return renderClubs(); }
+  if (d.sf) { S.sf = d.sf; return renderSearch(); }
+  if (d.try) { S.sq = d.try; return renderSearch(); }
+  if (d.int) { const x = d.int; if (tmpI.has(x)) tmpI.delete(x); else if (tmpI.size >= ED[EM].max) return toast(t(ED[EM].tmax)); else tmpI.add(x); return renderIList(); }
+  if (d.type) { S.post.type = +d.type; S.post.title = t("def" + d.type); return renderCreate(true); }
+  if (d.club !== undefined && d.big) { const c = CLUBS[+d.club], nm = t("cl")[+d.club]; c[3] = !c[3]; c[2] += c[3] ? 1 : -1; refreshAll(); return toast(c[3] ? t("t_added", { c: nm }) : t("t_left", { c: nm })); }
+  if (d.club !== undefined) {
+    const c = CLUBS[+d.club], nm = t("cl")[+d.club]; c[3] = !c[3]; c[2] += c[3] ? 1 : -1;
+    el.classList.toggle("on", c[3]); el.innerHTML = c[3] ? `<i class="ph ph-check"></i>${t("joined")}` : t("join"); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    el.closest(".club").querySelector("small").innerHTML = `<i class="ph ph-telegram-logo"></i>${t("members", { n: c[2] })}`;
+    return toast(c[3] ? t("t_added", { c: nm }) : t("t_left", { c: nm }));
+  }
+  switch (a) {
+    case "start": renderSetup(); return go("setup");
+    case "back": return back();
+    case "pick": return openPicker(d.k);
+    case "pclose": return $("picker").classList.remove("on");
+    case "finish": S.name = ($("nm").value || "").trim() || "Friend"; go("main"); setTab("home"); return toast(t("t_welcome", { n: S.name }));
+    case "in": { const p = POSTS[+d.i]; p.in = !p.in; if (p.in) p.going.push(S.name); else p.going = p.going.filter(n => n !== S.name); const f = $("feed"); f.classList.remove("stag"); f.innerHTML = POSTS.map(postCard).join(""); return toast(p.in ? t("t_in") : t("t_out")); }
+    case "create": renderCreate(); return go("create");
+    case "cclose": return back();
+    case "minus": S.post.need = Math.max(1, S.post.need - 1); return $("need").textContent = S.post.need;
+    case "plus": S.post.need = Math.min(20, S.post.need + 1); return $("need").textContent = S.post.need;
+    case "feed": S.post.feed = !S.post.feed; return el.classList.toggle("on", S.post.feed);
+    case "rsvp": return toggleGoing(+d.i);
+    case "club": return openScr("club", +d.ci);
+    case "plist": return openScr("plist", [d.kind, d.who === "me" ? "me" : +d.who]);
+    case "cal": return toast(t("t_cal"));
+    case "share": return toast(t("t_share"));
+    case "edit": renderSetup(); return go("setup");
+    case "search": S.sq = ""; renderSearch(); go("search"); return setTimeout(() => $("sq") && $("sq").focus({ preventScroll: true }), 480);
+    case "cn": return toggleConn(d.n);
+    case "conns": return openConns(d.who === "me" ? "me" : +d.who, d.mt ? 1 : 0);
+    case "hedit": return openEditor("help");
+    case "follow": { const m = d.m, on = !S.follow.includes(m); S.follow = on ? [...S.follow, m] : S.follow.filter(x => x !== m); renderNet(); return toast(on ? t("t_follow", { x: mj(m) }) : t("t_unfollow", { x: mj(m) })); }
+    case "netback": S.openNet = null; return renderNet();
+    case "iedit": return openInterests();
+    case "iclose": return $("ipick").classList.remove("on");
+    case "iadd": return addCustom();
+    case "isave": if (EM === "int") S.interests = [...tmpI]; else S.help = [...tmpI]; try { localStorage.setItem("wc-int", JSON.stringify(S.interests)); localStorage.setItem("wc-help", JSON.stringify(S.help)); } catch (e) {} $("ipick").classList.remove("on"); renderMe(); return toast(t(ED[EM].saved));
+    case "more": renderSettings(); return $("sett").classList.add("on");
+    case "media": MK = d.k; renderMedia(); return $("msheet").classList.add("on");
+    case "mclose": return $("msheet").classList.remove("on");
+    case "upload": return $("file").click();
+    case "readjust": { const src = S[MK + "Src"] || S[MK]; $("msheet").classList.remove("on"); return openCrop(MK, src); }
+    case "mremove": S[MK] = null; S[MK + "Src"] = null; storeMedia(); $("msheet").classList.remove("on"); refreshMe(); return toast(t("t_removed"));
+    case "ccancel": return $("crop").classList.remove("on");
+    case "csave": return saveCrop();
+    case "zin": return zoomTo(CR.z * 1.25);
+    case "zout": return zoomTo(CR.z / 1.25);
+    case "sclose": return $("sett").classList.remove("on");
+    case "themeflip": S.theme = effTheme() === "dark" ? "light" : "dark"; applyTheme(); return toast(S.theme === "dark" ? t("t_dark") : t("t_light"));
+    case "msg": return toast(t("t_chat", { n: d.n }));
+    case "chat": return toast(t("t_group"));
+    case "ask": return toast(t("t_ask"));
+    case "soc": return toast(t("t_open", { x: d.n }));
+    case "event": return openScr("event", +d.i);
+    case "bell": return toast(t("t_bell"));
+    case "close": if (IN_TG) return TG.close(); return toast(t("t_close"));
+    case "csearch": return toast(t("t_csearch"));
+  }
+});
+P.addEventListener("input", e => {
+  if (e.target.id === "sq") { S.sq = e.target.value; renderResults(); }
+  if (e.target.id === "cq") { S.cq = e.target.value; const who = top("conns"), p = who === "me" ? meObj() : DIR[who]; const all = connsOf(p).concat(who !== "me" && MYC.has(p.n) ? [{ you: true, n: S.name }] : []); const second = who === "me" ? DIR.filter(q => PEND.has(q.n)) : mutualOf(p); renderCList((S.ctab ? second : all).filter(q => (q.n + " " + (q.you ? "" : sh(q.major) + " " + mj(q.major) + " " + yr(q))).toLowerCase().includes(S.cq.toLowerCase()))); }
+  if (e.target.dataset.f) S.post[e.target.dataset.f] = e.target.value;
+  if (e.target.id === "nm") S.name = e.target.value;
+});
+P.addEventListener("keydown", e => { if (e.target.id === "newi" && e.key === "Enter") { e.preventDefault(); addCustom(); } if (e.target.id === "sq" && e.key === "Enter") e.target.blur(); });
+addEventListener("resize", moveInd);
+document.fonts && document.fonts.ready.then(moveInd);
+applyTheme(); applyLang();
+if (IN_TG) { try { TG.ready(); TG.expand(); } catch (e) {}
+  try { TG.disableVerticalSwipes && TG.disableVerticalSwipes(); } catch (e) {}
+  try { TG.BackButton.onClick(() => { haptic("tick"); back(); }); } catch (e) {}
+  try { TG.SettingsButton.show(); TG.SettingsButton.onClick(() => { renderSettings(); $("sett").classList.add("on"); }); } catch (e) {}
+  try { TG.onEvent("themeChanged", applyTheme); } catch (e) {}
+  const fitH = () => { const h = TG.viewportStableHeight || TG.viewportHeight; if (h && window.parent === window) document.documentElement.style.setProperty("--app-h", h + "px"); };
+  fitH(); try { TG.onEvent("viewportChanged", fitH); } catch (e) {}
+  applyTheme(); applyLang(); syncBack();
+}
+}
+</script>
+</body>
+</html>
