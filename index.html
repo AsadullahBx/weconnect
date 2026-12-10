@@ -6,11 +6,9 @@
 <title>WeConnect</title>
 <script>if (window.parent === window) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');</script>
 <meta name="claude:search" content="A clickable, animated phone prototype of WeConnect, a Telegram mini app for a university community, in Uzbek, Russian and English with light and dark themes. You sign up, pick a major and minor, browse every major's network, search anyone by name, major or interest like a LinkedIn search, join clubs, publish posts with swipe-to-publish and keep a profile card with interests, club and event pages with who’s going, where you can upload, drag and zoom your own profile photo and cover image, edit what you can help with, and browse anyone’s connections and mutual connections like a followers list. Blue and mint mobile UI with a floating dark tab bar, like a shipped iOS app mock-up.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="vendor/fonts/onest.css">
+<link rel="stylesheet" href="vendor/phosphor/regular/style.css">
+<link rel="stylesheet" href="vendor/phosphor/fill/style.css">
 <style>
 /* VOICE: friendly campus app, shipped-product polish, in three languages
    IDEA: a Telegram mini app that feels native — a phone you can actually use
@@ -228,7 +226,8 @@ h1.tt{font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15}
 .soc button{position:relative}.soc button.off{opacity:.4}.soc .plus{position:absolute;right:1px;bottom:1px;width:17px;height:17px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;display:grid;place-items:center;opacity:1}
 .lbtn{height:34px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--softInk);font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;flex:none}.lbtn.pri{background:var(--primary);color:#fff}.lbtn.sq{width:34px;padding:0;justify-content:center;font-size:16px}
 .ico.ln-ig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff}.ico.ln-li{background:#0A66C2;color:#fff}.ico.ln-tg{background:#2AABEE;color:#fff}
-.lnk .pp{gap:10px}.lnk .pp small{margin:1px 0 0}.lerr{color:#E5484D;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
+.lnk .pp{gap:10px}.lnk .pp small{margin:1px 0 0}.betan{display:flex;gap:6px;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);margin-top:6px;text-align:left;line-height:1.35}.betan b{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--softInk)}
+.lerr{color:#E5484D;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
 .acad .pp{padding:12px 16px}
 .sbar{display:flex;gap:10px;align-items:center}.sbar .search{flex:1}
 mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
@@ -478,6 +477,9 @@ const HELP = {
 Object.assign(L.en, {"ln_t": "Social accounts", "ln_none": "Not connected", "ln_conn": "Connect", "ln_fromtg": "from Telegram", "ln_open": "Open", "ln_title": "Connect {x}", "ln_sub_ig": "Add your Instagram so classmates can follow you.", "ln_sub_li": "Add your LinkedIn so seniors and alumni can see your experience.", "ln_ph_ig": "@username or instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Save", "ln_rm": "Remove", "ln_bad": "This doesn’t look like a {x} profile. Check the link.", "ln_ok": "{x} connected", "ln_rmd": "{x} removed", "ln_demo": "This is a sample profile. Real profiles open their links."});
 Object.assign(L.ru, {"ln_t": "Соцсети", "ln_none": "Не подключено", "ln_conn": "Подключить", "ln_fromtg": "из Telegram", "ln_open": "Открыть", "ln_title": "Подключить {x}", "ln_sub_ig": "Добавьте Instagram, чтобы однокурсники могли на вас подписаться.", "ln_sub_li": "Добавьте LinkedIn, чтобы старшекурсники и выпускники видели ваш опыт.", "ln_ph_ig": "@username или instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Сохранить", "ln_rm": "Удалить", "ln_bad": "Это не похоже на профиль {x}. Проверьте ссылку.", "ln_ok": "{x} подключён", "ln_rmd": "{x} удалён", "ln_demo": "Это демо-профиль. У настоящих пользователей ссылки открываются."});
 Object.assign(L.uz, {"ln_t": "Ijtimoiy tarmoqlar", "ln_none": "Ulanmagan", "ln_conn": "Ulash", "ln_fromtg": "Telegramdan", "ln_open": "Ochish", "ln_title": "{x}ni ulash", "ln_sub_ig": "Kursdoshlaringiz sizni kuzatishi uchun Instagramingizni qo‘shing.", "ln_sub_li": "Yuqori kurs talabalari va bitiruvchilar tajribangizni ko‘rishi uchun LinkedIn profilingizni qo‘shing.", "ln_ph_ig": "@username yoki instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Saqlash", "ln_rm": "O‘chirish", "ln_bad": "Bu {x} profiliga o‘xshamaydi. Havolani tekshiring.", "ln_ok": "{x} ulandi", "ln_rmd": "{x} o‘chirildi", "ln_demo": "Bu namuna profil. Haqiqiy foydalanuvchilarda havolalar ochiladi."});
+Object.assign(L.en, {"beta": "Beta", "beta_w": "Early preview: your profile and posts are saved on this phone for now.", "beta_p": "For now, only you see your posts. Shared feeds are coming soon."});
+Object.assign(L.ru, {"beta": "Бета", "beta_w": "Ранняя версия: пока профиль и посты сохраняются только на этом телефоне.", "beta_p": "Пока ваши посты видите только вы. Общая лента скоро появится."});
+Object.assign(L.uz, {"beta": "Beta", "beta_w": "Dastlabki versiya: hozircha profil va postlar faqat shu telefonda saqlanadi.", "beta_p": "Hozircha postlaringizni faqat siz ko‘rasiz. Umumiy lenta tez orada qo‘shiladi."});
 const TG = (() => { try { if (window.parent !== window && window.parent.Telegram && window.parent.Telegram.WebApp) return window.parent.Telegram.WebApp; } catch (e) {} return (window.Telegram && window.Telegram.WebApp) || null; })();
 const IN_TG = !!(TG && TG.initData);
 if (IN_TG) document.body.classList.add("in-tg");
@@ -596,7 +598,7 @@ P.innerHTML = `
   <div class="sheet"><div><h2 data-i="w_title"></h2><p data-i="w_sub"></p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="chip"><i class="ph ph-student"></i><span data-i="students"></span></span><span class="chip"><i class="ph ph-graduation-cap"></i><span data-i="alumni"></span></span><span class="chip"><i class="ph ph-flag"></i><span data-i="clubs"></span></span></div>
     <button class="btn" data-a="start"><i class="ph ph-paper-plane-tilt"></i><span data-i="w_btn"></span></button>
-    <small class="muted" style="font-size:12px" data-i="w_foot"></small></div>
+    <small class="muted" style="font-size:12px" data-i="w_foot"></small><small class="betan"><b data-i="beta"></b><span data-i="beta_w"></span></small></div>
 </section>
 <section class="scr" id="setup">${sb}${tg}<div class="pad" id="setupBody"></div></section>
 <section class="scr" id="main">${sb}${tg}<div class="view" id="view">
@@ -1009,7 +1011,7 @@ function renderCreate(keep) {
     <div class="row"><i class="ph ph-map-pin"></i><label>${t("f_where")}<input data-f="where" value="${esc(p.where)}" maxlength="30"></label></div>
     ${p.type === 0 || p.type === 3 ? `<div class="row"><i class="ph ph-users-three"></i><b>${p.type ? t("spots_l") : t("players")}</b><span class="stp"><button data-a="minus" aria-label="−"><i class="ph ph-minus"></i></button><span id="need">${p.need}</span><button data-a="plus" aria-label="+"><i class="ph ph-plus"></i></button></span></div>` : ""}
     <div class="row"><i class="ph ph-house"></i><b>${t("show_home")}</b><button class="tgl ${p.feed ? "on" : ""}" data-a="feed" aria-label="${t("show_home")}"><i></i></button></div></div>
-  <div class="swipe" id="swipe"><span>${t("swipe")}</span><button class="k" id="knob" aria-label="${t("swipe")}"><i class="ph ph-arrow-right"></i></button></div>`;
+  <div class="swipe" id="swipe"><span>${t("swipe")}</span><button class="k" id="knob" aria-label="${t("swipe")}"><i class="ph ph-arrow-right"></i></button></div><div class="betan" style="margin-top:-2px"><b>${t("beta")}</b><span>${t("beta_p")}</span></div>`;
   bindSwipe();
 }
 function bindSwipe() {
