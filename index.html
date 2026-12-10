@@ -225,6 +225,10 @@ h1.tt{font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15}
 .soc{display:flex;justify-content:center;gap:28px;padding:10px 0 4px}
 .soc button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;transition:background .2s}
 .soc button:active{background:var(--field)}
+.soc button{position:relative}.soc button.off{opacity:.4}.soc .plus{position:absolute;right:1px;bottom:1px;width:17px;height:17px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;display:grid;place-items:center;opacity:1}
+.lbtn{height:34px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--softInk);font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;flex:none}.lbtn.pri{background:var(--primary);color:#fff}.lbtn.sq{width:34px;padding:0;justify-content:center;font-size:16px}
+.ico.ln-ig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff}.ico.ln-li{background:#0A66C2;color:#fff}.ico.ln-tg{background:#2AABEE;color:#fff}
+.lnk .pp{gap:10px}.lnk .pp small{margin:1px 0 0}.lerr{color:#E5484D;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
 .acad .pp{padding:12px 16px}
 .sbar{display:flex;gap:10px;align-items:center}.sbar .search{flex:1}
 mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 1px}
@@ -471,6 +475,9 @@ const HELP = {
  ru: {"Accounting":"Бухучёт","Course picks":"Выбор курсов","Internships":"Стажировки","CV reviews":"Разбор резюме","Study groups":"Учебные группы","Policy essays":"Эссе по политике","Grad school":"Магистратура","Model UN":"Модель ООН","IR essays":"Эссе по МО","Video editing":"Видеомонтаж","Podcasts":"Подкасты","Statistics":"Статистика","Econ basics":"Основы экономики","Grad school apps":"Поступление в магистратуру","Interviews":"Собеседования","Debate prep":"Подготовка к дебатам","Anatomy notes":"Конспекты по анатомии","Tech interviews":"Тех-собеседования","Pitch decks":"Питч-деки","Marketing":"Маркетинг","English tutoring":"Английский","Branding":"Брендинг","Content":"Контент","Graphic design":"Графический дизайн","Lab reports":"Лабораторные отчёты","Lesson plans":"Планы уроков"},
  uz: {"Accounting":"Buxgalteriya","Course picks":"Kurs tanlash","Internships":"Amaliyotlar","CV reviews":"Rezyume tahlili","Study groups":"O‘quv guruhlari","Policy essays":"Siyosat bo‘yicha esse","Grad school":"Magistratura","Model UN":"Model BMT","IR essays":"XM bo‘yicha esse","Video editing":"Video montaj","Podcasts":"Podkastlar","Statistics":"Statistika","Econ basics":"Iqtisodiyot asoslari","Grad school apps":"Magistraturaga topshirish","Interviews":"Suhbatlar","Debate prep":"Munozaraga tayyorgarlik","Anatomy notes":"Anatomiya konspektlari","Tech interviews":"Texnik suhbatlar","Pitch decks":"Pitch decklar","Marketing":"Marketing","English tutoring":"Ingliz tili","Branding":"Brending","Content":"Kontent","Graphic design":"Grafik dizayn","Lab reports":"Laboratoriya hisobotlari","Lesson plans":"Dars rejalari"}};
 
+Object.assign(L.en, {"ln_t": "Social accounts", "ln_none": "Not connected", "ln_conn": "Connect", "ln_fromtg": "from Telegram", "ln_open": "Open", "ln_title": "Connect {x}", "ln_sub_ig": "Add your Instagram so classmates can follow you.", "ln_sub_li": "Add your LinkedIn so seniors and alumni can see your experience.", "ln_ph_ig": "@username or instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Save", "ln_rm": "Remove", "ln_bad": "This doesn’t look like a {x} profile. Check the link.", "ln_ok": "{x} connected", "ln_rmd": "{x} removed", "ln_demo": "This is a sample profile. Real profiles open their links."});
+Object.assign(L.ru, {"ln_t": "Соцсети", "ln_none": "Не подключено", "ln_conn": "Подключить", "ln_fromtg": "из Telegram", "ln_open": "Открыть", "ln_title": "Подключить {x}", "ln_sub_ig": "Добавьте Instagram, чтобы однокурсники могли на вас подписаться.", "ln_sub_li": "Добавьте LinkedIn, чтобы старшекурсники и выпускники видели ваш опыт.", "ln_ph_ig": "@username или instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Сохранить", "ln_rm": "Удалить", "ln_bad": "Это не похоже на профиль {x}. Проверьте ссылку.", "ln_ok": "{x} подключён", "ln_rmd": "{x} удалён", "ln_demo": "Это демо-профиль. У настоящих пользователей ссылки открываются."});
+Object.assign(L.uz, {"ln_t": "Ijtimoiy tarmoqlar", "ln_none": "Ulanmagan", "ln_conn": "Ulash", "ln_fromtg": "Telegramdan", "ln_open": "Ochish", "ln_title": "{x}ni ulash", "ln_sub_ig": "Kursdoshlaringiz sizni kuzatishi uchun Instagramingizni qo‘shing.", "ln_sub_li": "Yuqori kurs talabalari va bitiruvchilar tajribangizni ko‘rishi uchun LinkedIn profilingizni qo‘shing.", "ln_ph_ig": "@username yoki instagram.com/…", "ln_ph_li": "linkedin.com/in/…", "ln_save": "Saqlash", "ln_rm": "O‘chirish", "ln_bad": "Bu {x} profiliga o‘xshamaydi. Havolani tekshiring.", "ln_ok": "{x} ulandi", "ln_rmd": "{x} o‘chirildi", "ln_demo": "Bu namuna profil. Haqiqiy foydalanuvchilarda havolalar ochiladi."});
 const TG = (() => { try { if (window.parent !== window && window.parent.Telegram && window.parent.Telegram.WebApp) return window.parent.Telegram.WebApp; } catch (e) {} return (window.Telegram && window.Telegram.WebApp) || null; })();
 const IN_TG = !!(TG && TG.initData);
 if (IN_TG) document.body.classList.add("in-tg");
@@ -480,6 +487,11 @@ try { S.lang = localStorage.getItem("wc-lang") || "en"; S.theme = localStorage.g
 function storeMedia() { for (const [k, v] of [["wc-avatar", S.avatar], ["wc-cover", S.cover]]) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } }
 if (IN_TG) { const u = (TG.initDataUnsafe || {}).user; if (u) { S.name = (u.first_name || S.name).slice(0, 24); S.tgUser = u; if (!S.avatar && u.photo_url) S.avatar = u.photo_url; let stored = null; try { stored = localStorage.getItem("wc-lang"); } catch (e) {} if (!stored) { const lc = (u.language_code || "").slice(0, 2); S.lang = lc === "ru" ? "ru" : lc === "uz" ? "uz" : "en"; } } }
 if (!L[S.lang]) S.lang = "en";
+try { S.links = JSON.parse(localStorage.getItem("wc-links") || "null") || {}; } catch (e) { S.links = {}; }
+const saveLinks = () => { try { localStorage.setItem("wc-links", JSON.stringify(S.links)); } catch (e) {} };
+const LNK = { tg: { name: "Telegram", icon: "telegram-logo", url: h => `https://t.me/${h}`, show: h => "@" + h }, ig: { name: "Instagram", icon: "instagram-logo", url: h => `https://www.instagram.com/${h}/`, show: h => "@" + h }, li: { name: "LinkedIn", icon: "linkedin-logo", url: h => `https://www.linkedin.com/in/${h}/`, show: h => "linkedin.com/in/" + h } };
+function parseHandle(k, v) { v = (v || "").trim(); if (!v) return ""; if (k === "ig") { const m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i); const h = (m ? m[1] : v.replace(/^@/, "")).toLowerCase(); return /^[a-z0-9._]{1,30}$/.test(h) && !/^\.|\.$/.test(h) ? h : null; } const m = v.match(/linkedin\.com\/in\/([A-Za-z0-9\-_%]+)/i); const h = m ? m[1] : v.replace(/^@/, "").replace(/\s+/g, "-"); return /^[A-Za-z0-9\-_%]{3,100}$/.test(h) ? h : null; }
+function openExt(url) { haptic("light"); try { if (IN_TG) return TG.openLink(url); } catch (e) {} window.open(url, "_blank", "noopener"); }
 const t = (k, v = {}) => { const s = L[S.lang][k] ?? L.en[k] ?? k; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "") : s; };
 const mj = m => (MJ[S.lang] || {})[m] || m;
 const sh = m => (MJS[S.lang] || {})[m] || mj(m);
@@ -605,6 +617,7 @@ P.innerHTML = `
 <section class="scr" id="plist">${sb}${tg}<div class="pad" id="plistBody"></div></section>
 <div class="done" id="done"><div><i class="ph ph-check"></i></div><b data-i="posted"></b></div>
 <div class="picker" id="picker"><div class="bk" data-a="pclose"></div><div class="pn"><div class="grab"></div><h3 id="pTitle"></h3><div class="list" id="pList"></div></div></div>
+<div class="picker" id="lpick"><div class="bk" data-a="lclose"></div><div class="pn"><div class="grab"></div><div id="lBody"></div></div></div>
 <div class="picker ipanel" id="ipick"><div class="bk" data-a="iclose"></div><div class="pn"><div class="grab"></div><h3 id="iTitle"></h3><div class="muted" style="font-size:13px;margin:-4px 0 12px" id="iSub"></div><div class="list" id="iList"></div><div class="ft2"><span id="iCount"></span><button class="btn" data-a="isave" data-i="save"></button></div></div></div>
 <div class="picker" id="sett"><div class="bk" data-a="sclose"></div><div class="pn"><div class="grab"></div><div id="settBody"></div></div></div>
 <div class="picker" id="msheet"><div class="bk" data-a="mclose"></div><div class="pn"><div class="grab"></div><div id="mBody"></div></div></div>
@@ -758,8 +771,16 @@ function profileHTML(p) {
     <div class="exp">${t("exp")}<span class="bars">${"<i></i>".repeat(22)}</span><b class="xp">0 / 1000</b></div></div>
     <div class="stats"><button class="sbtn" data-a="conns" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[0]}">0</b><small>${t("st_conn")}</small></button><button class="sbtn" data-a="plist" data-kind="clubs" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[1]}">0</b><small>${t("st_clubs")}</small></button><button class="sbtn" data-a="plist" data-kind="events" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[2]}">0</b><small>${t("st_events")}</small></button></div>
     ${mut.length ? `<button class="mutual" data-a="conns" data-who="${DIR.indexOf(p)}" data-mt="1"><span class="avs">${mut.slice(0, 3).map(q => av(q.n, 24)).join("")}</span>${mut.length === 1 ? t("mutual_one") : t("mutual_line", { n: mut.length })}</button>` : ""}
-    <div class="soc"><button data-a="soc" data-n="Telegram" aria-label="Telegram"><i class="ph ph-telegram-logo"></i></button><button data-a="soc" data-n="Instagram" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></button><button data-a="soc" data-n="LinkedIn" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></button></div></div>`;
+    ${socRow(p)}</div>`;
 }
+const fullOf = p => p.full || Object.keys(PH).find(k => !k.endsWith(".") && k.startsWith(p.n.split(" ")[0] + " ")) || p.n;
+function linksOf(p) { if (p.me) return { tg: S.tgUser && S.tgUser.username || "", ig: S.links.ig || "", li: S.links.li || "" }; const f = fullOf(p).toLowerCase().replace(/[^a-z ]/g, "").trim(), h = hash(p.n); return { tg: f.replace(" ", "_"), ig: h % 5 ? f.replace(" ", ".") : "", li: p.y === "Freshman" || h % 3 === 0 ? "" : f.replace(" ", "-") }; }
+const whoOf = p => p.me ? "me" : DIR.indexOf(p);
+function socRow(p) { const ln = linksOf(p), me = !!p.me; const ks = ["tg", "ig", "li"].filter(k => ln[k] || (me && k !== "tg")); return ks.length ? `<div class="soc">${ks.map(k => `<button data-a="soc" data-k="${k}" data-who="${whoOf(p)}" class="${ln[k] ? "" : "off"}" aria-label="${LNK[k].name}"><i class="ph ph-${LNK[k].icon}"></i>${ln[k] ? "" : `<span class="plus"><i class="ph ph-plus"></i></span>`}</button>`).join("")}</div>` : ""; }
+function linksHTML(p) { const ln = linksOf(p), me = !!p.me; const ks = ["tg", "ig", "li"].filter(k => ln[k] || (me && k !== "tg")); if (!ks.length) return "";
+  return `<div><div class="head"><b>${t("ln_t")}</b></div><div class="card rows lnk">${ks.map(k => `<div class="pp"><span class="ico ln-${k}"><i class="ph ph-${LNK[k].icon}"></i></span><div class="tx"><b>${LNK[k].name}</b><small>${ln[k] ? esc(LNK[k].show(ln[k])) : t("ln_none")}${me && k === "tg" ? " · " + t("ln_fromtg") : ""}</small></div>${me && k !== "tg" ? `<button class="lbtn ${ln[k] ? "" : "pri"}" data-a="lnedit" data-k="${k}">${ln[k] ? t("edit") : t("ln_conn")}</button>` : ""}${ln[k] ? `<button class="lbtn sq" data-a="soc" data-k="${k}" data-who="${whoOf(p)}" aria-label="${t("ln_open")}"><i class="ph ph-arrow-up-right"></i></button>` : ""}</div>`).join("")}</div></div>`; }
+let LK = "ig";
+function openLinkEditor(k) { LK = k; const cur = S.links[k] || ""; $("lBody").innerHTML = `<h3 style="display:flex;align-items:center;gap:10px;margin:4px 0 0"><span class="ico ln-${k}"><i class="ph ph-${LNK[k].icon}"></i></span>${t("ln_title", { x: LNK[k].name })}</h3><div class="muted" style="font-size:13px;margin:8px 0 14px">${t("ln_sub_" + k)}</div><label class="field"><i class="ph ph-link muted"></i><input id="lnIn" value="${esc(cur ? (k === "ig" ? "@" + cur : "linkedin.com/in/" + cur) : "")}" placeholder="${t("ln_ph_" + k)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label><div class="lerr" id="lnErr"></div><div style="display:flex;gap:10px;margin-top:8px">${cur ? `<button class="btn ghost" data-a="lnrm" style="flex:1">${t("ln_rm")}</button>` : ""}<button class="btn" data-a="lnsave" style="flex:2">${t("ln_save")}</button></div>`; $("lpick").classList.add("on"); setTimeout(() => { const i = $("lnIn"); if (i) i.focus(); }, 380); }
 const acadHTML = p => `<div class="card rows acad">${[[t("major"), p.major], [p.mode === "minor" ? t("minor") : t("second"), p.sec]].map(r => `<div class="pp"><span class="ico"><i class="ph ph-${iconOf(r[1])}"></i></span><div class="tx"><small style="margin:0">${r[0]}</small><b>${mj(r[1])}</b></div></div>`).join("")}</div>`;
 function interestsHTML(p) {
   const me = !!p.me;
@@ -774,7 +795,7 @@ function helpHTML(p) {
   ${me && !list.length ? `<div class="muted" style="font-size:13px;margin-bottom:10px">${t("help_empty")}</div>` : ""}
   <div class="wrap">${list.map((x, i) => `<span class="ichip" style="--i:${i}"><i class="ph ph-${HICONS[x] || "hand-heart"}"></i>${esc(x === "New here" ? t("newhere") : hname(x))}</span>`).join("")}${me ? `<button class="ichip addc" data-a="hedit" style="--i:${list.length}"><i class="ph ph-plus"></i>${t("add")}</button>` : ""}</div></div>`;
 }
-function renderMe() { const me = meObj(); $("p-me").innerHTML = profileHTML(me) + interestsHTML(me) + helpHTML(me) + acadHTML(me); animateCard($("p-me")); }
+function renderMe() { const me = meObj(); $("p-me").innerHTML = profileHTML(me) + linksHTML(me) + interestsHTML(me) + helpHTML(me) + acadHTML(me); animateCard($("p-me")); }
 function animateCard(root) {
   const xp = +root.querySelector(".pcard").dataset.xp, lit = Math.round(xp / 1000 * 22);
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -792,7 +813,7 @@ function renderPerson(i) {
   $("personBody").innerHTML = `<div style="display:flex;align-items:center;gap:10px"><button class="round" data-a="back" aria-label="Back"><i class="ph ph-arrow-left"></i></button><b style="font-size:17px">${t("profile")}</b></div>`
     + profileHTML(p)
     + (shared.length ? `<div class="shared"><i class="ph-fill ph-heart"></i>${t("both", { x: shared.map(iname).join(", ") })}</div>` : "")
-    + interestsHTML(p) + acadHTML(p) + helpHTML(p)
+    + interestsHTML(p) + acadHTML(p) + helpHTML(p) + linksHTML(p)
     + `<button class="btn" data-a="msg" data-n="${esc(p.n)}" style="flex:none"><i class="ph ph-paper-plane-tilt"></i>${t("msg_tg")}</button>`;
   animateCard($("personBody"));
 }
@@ -1089,13 +1110,18 @@ P.addEventListener("click", e => {
     case "msg": return toast(t("t_chat", { n: d.n }));
     case "chat": return toast(t("t_group"));
     case "ask": return toast(t("t_ask"));
-    case "soc": return toast(t("t_open", { x: d.n }));
+    case "soc": { if (d.who !== "me") { const p = DIR[+d.who]; return p ? toast(t("ln_demo")) : null; } const v = linksOf(meObj())[d.k]; return v ? openExt(LNK[d.k].url(v)) : openLinkEditor(d.k); }
+    case "lnedit": return openLinkEditor(d.k);
+    case "lclose": return $("lpick").classList.remove("on");
+    case "lnsave": { const h = parseHandle(LK, $("lnIn").value); if (!h) { $("lnErr").textContent = h === "" ? "" : t("ln_bad", { x: LNK[LK].name }); if (h === null) haptic("rigid"); if (h === "") { delete S.links[LK]; saveLinks(); $("lpick").classList.remove("on"); renderMe(); } return; } S.links[LK] = h; saveLinks(); $("lpick").classList.remove("on"); renderMe(); try { IN_TG && TG.HapticFeedback.notificationOccurred("success"); } catch (e) {} return toast(t("ln_ok", { x: LNK[LK].name })); }
+    case "lnrm": { delete S.links[LK]; saveLinks(); $("lpick").classList.remove("on"); renderMe(); return toast(t("ln_rmd", { x: LNK[LK].name })); }
     case "event": return openScr("event", +d.i);
     case "bell": return toast(t("t_bell"));
     case "close": if (IN_TG) return TG.close(); return toast(t("t_close"));
     case "csearch": return toast(t("t_csearch"));
   }
 });
+P.addEventListener("keydown", e => { if (e.target.id === "lnIn" && e.key === "Enter") { e.preventDefault(); const b = P.querySelector('[data-a="lnsave"]'); if (b) b.click(); } });
 P.addEventListener("input", e => {
   if (e.target.id === "sq") { S.sq = e.target.value; renderResults(); }
   if (e.target.id === "cq") { S.cq = e.target.value; const who = top("conns"), p = who === "me" ? meObj() : DIR[who]; const all = connsOf(p).concat(who !== "me" && MYC.has(p.n) ? [{ you: true, n: S.name }] : []); const second = who === "me" ? DIR.filter(q => PEND.has(q.n)) : mutualOf(p); renderCList((S.ctab ? second : all).filter(q => (q.n + " " + (q.you ? "" : sh(q.major) + " " + mj(q.major) + " " + yr(q))).toLowerCase().includes(S.cq.toLowerCase()))); }
