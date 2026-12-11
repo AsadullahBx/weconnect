@@ -230,6 +230,7 @@ h1.tt{font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15}
 .lbtn{height:34px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--softInk);font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;flex:none}.lbtn.pri{background:var(--primary);color:#fff}.lbtn.sq{width:34px;padding:0;justify-content:center;font-size:16px}
 .ico.ln-ig{background:#E1306C;color:#fff}.ico.ln-li{background:#0A66C2;color:#fff}.ico.ln-tg{background:#2AABEE;color:#fff}
 .lnk .pp{gap:10px}.lnk .pp small{margin:1px 0 0}.splash{position:absolute;inset:0;z-index:999;background:#D3F1E2;container-type:size;transition:opacity .45s ease,transform .45s ease;overflow:hidden;cursor:pointer}.splash video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#D3F1E2}.splash .sp-word{position:absolute;left:0;right:0;top:calc(50% + 150px);top:calc(50% + 40cqw);text-align:center;font-weight:800;font-size:30px;letter-spacing:-.02em;color:#0A2A5E;opacity:0;transform:translateY(10px);animation:spw .5s 2.2s ease forwards}.splash .sp-word small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:#2E6B52;margin-top:4px}@keyframes spw{to{opacity:1;transform:none}}.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}@media (prefers-reduced-motion:reduce){.splash .sp-word{animation:none;opacity:1;transform:none}}
+.pnudge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:999px;background:var(--soft);color:var(--softInk);font-size:12.5px;line-height:1.2;text-align:left;max-width:100%}.pnudge span{color:var(--muted);font-weight:500;white-space:nowrap}.pnudge b{font-weight:700}.pnudge i{font-size:14px;flex:none}.pnudge.ok{background:var(--mintBg);color:var(--mintInk)}
 .betan{display:flex;gap:6px;align-items:center;justify-content:center;font-size:11.5px;color:var(--muted);margin-top:6px;text-align:left;line-height:1.35}.betan b{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--softInk)}
 .lerr{color:#E5484D;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
 .acad .pp{padding:12px 16px}
@@ -484,6 +485,9 @@ Object.assign(L.uz, {"ln_t": "Ijtimoiy tarmoqlar", "ln_none": "Ulanmagan", "ln_c
 Object.assign(L.en, {"beta": "Beta", "beta_w": "Early preview: your profile and posts are saved on this phone for now.", "beta_p": "For now, only you see your posts. Shared feeds are coming soon."});
 Object.assign(L.ru, {"beta": "Бета", "beta_w": "Ранняя версия: пока профиль и посты сохраняются только на этом телефоне.", "beta_p": "Пока ваши посты видите только вы. Общая лента скоро появится."});
 Object.assign(L.uz, {"beta": "Beta", "beta_w": "Dastlabki versiya: hozircha profil va postlar faqat shu telefonda saqlanadi.", "beta_p": "Hozircha postlaringizni faqat siz ko‘rasiz. Umumiy lenta tez orada qo‘shiladi."});
+Object.assign(L.en, {"pc_done": "Profile complete", "pc_left": "Profile {p}% complete", "pc_photo": "Add a photo", "pc_int": "Add 3 interests", "pc_help": "Add what you can help with", "pc_soc": "Connect Instagram or LinkedIn", "pc_major": "Add your second major or minor"});
+Object.assign(L.ru, {"pc_done": "Профиль заполнен", "pc_left": "Профиль заполнен на {p}%", "pc_photo": "Добавьте фото", "pc_int": "Добавьте 3 интереса", "pc_help": "Добавьте, чем можете помочь", "pc_soc": "Подключите Instagram или LinkedIn", "pc_major": "Добавьте второй мейджор или майнор"});
+Object.assign(L.uz, {"pc_done": "Profil to‘ldirilgan", "pc_left": "Profil {p}% to‘ldirilgan", "pc_photo": "Rasm qo‘shing", "pc_int": "3 ta qiziqish qo‘shing", "pc_help": "Nimada yordam bera olishingizni qo‘shing", "pc_soc": "Instagram yoki LinkedInni ulang", "pc_major": "Ikkinchi yo‘nalish yoki minorni qo‘shing"});
 const TG = (() => { try { if (window.parent !== window && window.parent.Telegram && window.parent.Telegram.WebApp) return window.parent.Telegram.WebApp; } catch (e) {} return (window.Telegram && window.Telegram.WebApp) || null; })();
 const IN_TG = !!(TG && TG.initData);
 if (IN_TG) document.body.classList.add("in-tg");
@@ -762,19 +766,23 @@ function renderClubs() {
 /* ---------- profiles ---------- */
 const meObj = () => ({ n: S.name, full: S.name === "Asadullah" ? "Asadullah Baxodirov" : S.name, y: S.year, major: S.major, sec: S.second, mode: S.mode, interests: S.interests, help: S.help, me: true });
 const CLASS = { Freshman: 2030, Sophomore: 2029, Junior: 2028, Senior: 2027, Graduate: 2028 };
+function completeness() {
+  const steps = [["pc_photo", !!S.avatar, 'data-a="media" data-k="avatar"'], ["pc_major", !!(S.major && S.second), 'data-a="edit"'], ["pc_int", S.interests.length >= 3, 'data-a="iedit"'], ["pc_help", S.help.length >= 1, 'data-a="hedit"'], ["pc_soc", !!(S.links.ig || S.links.li), 'data-a="lnedit" data-k="ig"']];
+  const done = steps.filter(x => x[1]).length; return { pct: Math.round(done / steps.length * 100), next: steps.find(x => !x[1]) };
+}
 function profileHTML(p) {
   const me = !!p.me, h = hash(p.n), mut = me ? [] : mutualOf(p);
-  const xp = me ? 640 : 180 + h % 760, lvl = me ? 7 : 2 + Math.floor(xp / 140);
+  const pc = me ? completeness() : null;
   const line = p.job ? t(p.job) : p.y === "Alumni" ? yr(p) : `${yr(p)} · ${t("classof", { y: CLASS[p.y] })}`;
   const bio = p.mode === "minor" ? t("bio_minor", { a: sh(p.major), b: sh(p.sec) }) : t("bio_second", { a: sh(p.major), b: sh(p.sec) });
   const st = [connCount(p), clubsOf(p).length, eventsOf(p).length];
-  return `<div class="pcard" data-xp="${xp}"><div class="ph-head"><div ${coverAttr(p)}></div>
+  return `<div class="pcard" data-pct="${pc ? pc.pct : 0}"><div class="ph-head"><div ${coverAttr(p)}></div>
     ${me ? `<button class="covbtn" data-a="media" data-k="cover"><i class="ph ph-image"></i>${t("cover_btn")}</button><button class="cam" data-a="media" data-k="avatar" aria-label="${t("ch_photo")}"><i class="ph-fill ph-camera"></i></button>` : ""}
     ${me ? `<button class="connect" data-a="edit"><i class="ph ph-pencil-simple"></i>${t("edit")}</button>` : connBtn("pill", p.n)}
-    <div class="ring" ${me ? `data-a="media" data-k="avatar"` : ""}><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="55"/><circle class="arc2" cx="58" cy="58" r="55"/></svg>${av(p.n, 94, "me")}</div>
-    <span class="lv">Lv ${lvl}</span></div>
+    <div class="ring" ${me ? `data-a="media" data-k="avatar"` : ""}><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="55"/>${me ? `<circle class="arc2" cx="58" cy="58" r="55"/>` : ""}</svg>${av(p.n, 94, "me")}</div>
+    ${pc ? `<span class="lv">${pc.pct}%</span>` : ""}</div>
     <div class="pinfo"><h2>${esc(p.full || p.n)}</h2><p>${esc(line)}<br>${esc(bio)}</p>
-    <div class="exp">${t("exp")}<span class="bars">${"<i></i>".repeat(22)}</span><b class="xp">0 / 1000</b></div></div>
+    ${pc ? (pc.next ? `<button class="pnudge" ${pc.next[2]}><span>${t("pc_left", { p: pc.pct })}</span><b>${t(pc.next[0])}</b><i class="ph ph-arrow-right"></i></button>` : `<div class="pnudge ok"><i class="ph-fill ph-seal-check"></i><b>${t("pc_done")}</b></div>`) : ""}</div>
     <div class="stats"><button class="sbtn" data-a="conns" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[0]}">0</b><small>${t("st_conn")}</small></button><button class="sbtn" data-a="plist" data-kind="clubs" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[1]}">0</b><small>${t("st_clubs")}</small></button><button class="sbtn" data-a="plist" data-kind="events" data-who="${me ? "me" : DIR.indexOf(p)}"><b data-to="${st[2]}">0</b><small>${t("st_events")}</small></button></div>
     ${mut.length ? `<button class="mutual" data-a="conns" data-who="${DIR.indexOf(p)}" data-mt="1"><span class="avs">${mut.slice(0, 3).map(q => av(q.n, 24)).join("")}</span>${mut.length === 1 ? t("mutual_one") : t("mutual_line", { n: mut.length })}</button>` : ""}
     ${socRow(p)}</div>`;
@@ -803,13 +811,11 @@ function helpHTML(p) {
 }
 function renderMe() { const me = meObj(); $("p-me").innerHTML = profileHTML(me) + linksHTML(me) + interestsHTML(me) + helpHTML(me) + acadHTML(me); animateCard($("p-me")); }
 function animateCard(root) {
-  const xp = +root.querySelector(".pcard").dataset.xp, lit = Math.round(xp / 1000 * 22);
+  const pct = +root.querySelector(".pcard").dataset.pct;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    root.querySelector(".arc2").style.strokeDashoffset = 345 * (1 - xp / 1000);
-    root.querySelector(".lv").style.transform = "scale(1)";
+    const arc = root.querySelector(".arc2"); if (arc) arc.style.strokeDashoffset = 345 * (1 - pct / 100);
+    const lv = root.querySelector(".lv"); if (lv) lv.style.transform = "scale(1)";
     const cam = root.querySelector(".cam"); if (cam) cam.style.transform = "scale(1)";
-    [...root.querySelector(".bars").children].forEach((b, i) => setTimeout(() => { if (i < lit) b.style.background = "#2B55E0"; }, 300 + i * 45));
-    count(root.querySelector(".xp"), xp, v => `${v} / 1000`);
     root.querySelectorAll("[data-to]").forEach(el => count(el, +el.dataset.to, v => v));
   }));
 }
