@@ -82,7 +82,7 @@ body.in-tg{display:block;overflow:hidden}body.in-tg .side{display:none}body.in-t
 .stag>*{animation:up .5s cubic-bezier(.2,.85,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 @keyframes pop{from{transform:scale(0)}}
-.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}.hscroll>*{flex:none}.hscroll::after{content:"";flex:0 0 12px}
 .hscroll::-webkit-scrollbar{display:none}
 .round{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
 .wrap{display:flex;flex-wrap:wrap;gap:8px}
@@ -172,7 +172,7 @@ h1.tt{font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15}
 .hero .r{display:flex;gap:12px;align-items:center}
 .hero .ico{background:var(--card);width:44px;height:44px}
 .hero b{font-size:17px;display:block}.hero small{color:var(--heroInk);font-size:12px}
-.hero .acts{display:flex;gap:8px}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{min-width:max-content;flex:1 1 auto !important}.acts button i{flex:none}
 .hero .acts button{flex:1;height:34px;border-radius:999px;background:var(--card);font-size:12px;font-weight:600;display:flex;gap:5px;align-items:center;justify-content:center;box-shadow:0 1px 2px var(--shadow);white-space:nowrap;padding:0 8px;transition:background .25s,color .25s}
 .hero .acts button.on{background:var(--primary);color:#fff}
 .hero .ft{border-top:1px solid var(--heroLine);padding-top:10px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--heroInk)}
